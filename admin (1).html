@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel SUPER BLOX</title>
+<link rel="stylesheet" href="style.css">
+<style>textarea,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;width:100%}.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.item button{margin:4px 4px 0 0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">SUPER BLOX</a><button id="sair" hidden>Sair</button></header>
+<main>
+<p id="msg" role="status"></p>
+<form id="login">
+  <h2>Entrar como administrador</h2>
+  <input name="email" type="email" placeholder="E-mail" required>
+  <input name="senha" type="password" placeholder="Senha" required>
+  <button id="enviar">Entrar</button>
+</form>
+<div id="painel" hidden>
+  <form id="produto">
+    <h2 id="titulo">Novo produto</h2>
+    <input name="nome" placeholder="Nome do produto" required>
+    <select name="categoria" required></select>
+    <input name="preco" type="number" step="0.01" min="0.01" placeholder="Preço normal (ex.: 8.89)" required>
+    <input name="promo" type="number" step="0.01" min="0.01" placeholder="Preço com desconto (opcional)">
+    <textarea name="descricao" rows="3" placeholder="Descrição"></textarea>
+    <textarea name="carac" rows="3" placeholder="Características, uma por linha&#10;Level: 2800&#10;Estilo: Godhuman"></textarea>
+    <label>Foto <input name="foto" type="file" accept="image/*"></label>
+    <label><input name="destaque" type="checkbox"> Mostrar em destaque</label>
+    <button id="salvar">Salvar produto</button>
+    <button type="reset">Limpar</button>
+  </form>
+  <form id="categoria">
+    <h2>Nova categoria</h2>
+    <input name="nome" placeholder="Nome da categoria" required>
+    <button>Criar categoria</button>
+  </form>
+  <h2>Categorias</h2>
+  <div id="categorias"></div>
+  <form id="cupom">
+    <h2>Novo cupom</h2>
+    <input name="codigo" placeholder="Código (ex.: BLOX10)" required>
+    <input name="porcento" type="number" min="1" max="90" placeholder="Desconto em %" required>
+    <label>Válido até (opcional) <input name="validade" type="date"></label>
+    <button>Criar cupom</button>
+  </form>
+  <div id="cupons"></div>
+  <h2>Seus produtos</h2>
+  <div id="lista"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const db = supabase.createClient(CONFIG.url, CONFIG.anonKey);
+const form = $('#produto');
+let editando = null;
+const aviso = t => { $('#msg').textContent = t; scrollTo(0, 0); };
+const botao = (texto, acao) => Object.assign(document.createElement('button'), { textContent: texto, onclick: acao, type: 'button' });
+
+async function iniciar() {
+  const { data: { user } } = await db.auth.getUser();
+  let admin = false;
+  if (user) {
+    const { data } = await db.from('profiles').select('role').eq('id', user.id).single();
+    admin = data?.role === 'admin';
+    if (!admin) aviso('Esta conta não é administradora.');
+  }
+  $('#login').hidden = admin;
+  $('#painel').hidden = !admin;
+  $('#sair').hidden = !user;
+  if (admin) carregar();
+}
+
+async function carregar() {
+  const [c, p] = await Promise.all([
+    db.from('categories').select('*').order('position'),
+    db.from('products').select('*').order('created_at', { ascending: false })]);
+  if (c.error || p.error) return aviso('Erro ao carregar: ' + (c.error || p.error).message);
+  form.categoria.replaceChildren(...c.data.map(x => new Option(x.name, x.id)));
+  $('#lista').replaceChildren(...p.data.map(item));
+  $('#categorias').replaceChildren(...c.data.map(x => linha(x.name, apagar('categories', x.id))));
+  const k = await db.from('coupons').select('*').order('code');
+  $('#cupons').replaceChildren(...(k.data ?? []).map(x => linha(
+    `${x.code} | ${x.percent}%${x.expires_at ? ' | até ' + x.expires_at.split('-').reverse().join('/') : ''}`, apagar('coupons', x.id))));
+  if (!p.data.length) $('#lista').textContent = 'Nenhum produto ainda.';
+}
+
+function linha(texto, ...botoes) {
+  const div = Object.assign(document.createElement('div'), { className: 'item' });
+  div.append(Object.assign(document.createElement('p'), { textContent: texto }), ...botoes);
+  return div;
+}
+const apagar = (tabela, id) => botao('Apagar', async e => {
+  if (e.target.textContent === 'Apagar') return e.target.textContent = 'Toque de novo para apagar';
+  resultado(await db.from(tabela).delete().eq('id', id));
+});
+
+function item(p) {
+  const div = Object.assign(document.createElement('div'), { className: 'item' });
+  const info = Object.assign(document.createElement('p'), {
+    textContent: `${p.name} | R$ ${p.promo_price ?? p.price} | estoque: ${p.stock}${p.hidden ? ' | OCULTO' : ''}` });
+  const dados = Object.assign(document.createElement('textarea'), { rows: 2, placeholder: 'Dados de entrega: uma conta por linha' });
+  div.append(info,
+    botao('Editar', () => editar(p)),
+    botao(p.hidden ? 'Mostrar' : 'Ocultar', async () => resultado(await db.from('products').update({ hidden: !p.hidden }).eq('id', p.id))),
+    botao('Excluir', async e => {
+      if (e.target.textContent === 'Excluir') return e.target.textContent = 'Toque de novo para excluir';
+      const u = await db.from('stock_units').delete().eq('product_id', p.id).eq('status', 'disponivel');
+      if (u.error) return resultado(u);
+      resultado(await db.from('products').delete().eq('id', p.id));
+    }),
+    dados,
+    botao('Adicionar ao estoque', async e => {
+      const linhas = dados.value.split('\n').map(s => s.trim()).filter(Boolean);
+      if (!linhas.length) return aviso('Escreva os dados da conta primeiro.');
+      e.target.disabled = true;
+      resultado(await db.from('stock_units').insert(linhas.map(secret => ({ product_id: p.id, secret }))));
+      e.target.disabled = false;
+    }));
+  return div;
+}
+
+function resultado({ error }) {
+  aviso(error ? 'Não deu certo: ' + error.message : 'Feito!');
+  if (!error) carregar();
+}
+
+function editar(p) {
+  editando = p;
+  $('#titulo').textContent = 'Editando: ' + p.name;
+  form.nome.value = p.name;
+  form.categoria.value = p.category_id;
+  form.preco.value = p.price;
+  form.promo.value = p.promo_price ?? '';
+  form.descricao.value = p.description;
+  form.carac.value = Object.entries(p.features).map(([k, v]) => `${k}: ${v}`).join('\n');
+  form.destaque.checked = p.featured;
+  form.scrollIntoView();
+}
+form.onreset = () => { editando = null; $('#titulo').textContent = 'Novo produto'; };
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const preco = +form.preco.value, promo = form.promo.value ? +form.promo.value : null;
+  if (promo && promo >= preco) return aviso('O preço com desconto precisa ser menor que o normal.');
+  $('#salvar').disabled = true;
+  try {
+    let images = editando?.images ?? [];
+    const foto = form.foto.files[0];
+    if (foto) {
+      const nome = crypto.randomUUID() + '.' + foto.name.split('.').pop().toLowerCase();
+      const { error } = await db.storage.from('produtos').upload(nome, foto);
+      if (error) return aviso('A foto não subiu: ' + error.message);
+      images = [db.storage.from('produtos').getPublicUrl(nome).data.publicUrl];
+    }
+    const features = Object.fromEntries(form.carac.value.split('\n').filter(l => l.includes(':'))
+      .map(l => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+    const dados = { name: form.nome.value, category_id: form.categoria.value, price: preco, promo_price: promo,
+      description: form.descricao.value, features, featured: form.destaque.checked, images };
+    const r = editando ? await db.from('products').update(dados).eq('id', editando.id)
+      : await db.from('products').insert(dados);
+    if (!r.error) form.reset();
+    resultado(r);
+  } finally { $('#salvar').disabled = false; }
+};
+
+$('#categoria').onsubmit = async e => {
+  e.preventDefault();
+  const r = await db.from('categories').insert({ name: e.target.nome.value, position: 99 });
+  if (!r.error) e.target.reset();
+  resultado(r);
+};
+$('#cupom').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target;
+  const r = await db.from('coupons').insert({ code: f.codigo.value.trim().toUpperCase(),
+    percent: +f.porcento.value, expires_at: f.validade.value || null });
+  if (!r.error) f.reset();
+  resultado(r);
+};
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: e.target.email.value, password: e.target.senha.value });
+  if (error) return aviso('Não entrou: ' + error.message);
+  aviso('');
+  iniciar();
+};
+$('#sair').onclick = async () => { await db.auth.signOut(); location.reload(); };
+iniciar();
+</script>
+</body>
+</html>
