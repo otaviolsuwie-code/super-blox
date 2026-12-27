@@ -1,3 +1,4 @@
-// Supabase > Project Settings > API. A chave "anon" é pública (o RLS protege os dados).
-// NUNCA coloque aqui a chave service_role nem a chave do Asaas.
-window.CONFIG = { url: "COLE_A_URL", anonKey: "COLE_A_CHAVE_ANON" };
+window.CONFIG = {
+  url: "https://rebmcoufzigfskelszwb.supabase.co",
+  anonKey: "sb_publishable_87-Jae9pLd6U9D58N93Xng_pkAh_0nx"
+};
