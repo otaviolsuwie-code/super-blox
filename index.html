@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUPER BLOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">SUPER BLOX</a>
+  <input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+  <button id="conta">Entrar</button>
+</header>
+<nav id="categorias" aria-label="Categorias"></nav>
+<main>
+  <section class="banner"><h1>Contas e combos de Blox Fruits</h1><p>Veja todas as características antes de comprar.</p></section>
+  <p id="aviso" role="status"></p>
+  <div class="filtros">
+    <label>Preço máximo <input id="max" type="number" min="0"></label>
+    <label><input id="disp" type="checkbox"> Somente disponíveis</label>
+  </div>
+  <div id="vitrine"></div>
+</main>
+<footer><strong>SUPER BLOX</strong><p>Suporte: configure seu contato aqui.</p><p>Loja independente, sem vínculo com a Roblox ou a Gamer Robot.</p></footer>
+<dialog id="detalhe"></dialog>
+<dialog id="auth">
+  <form id="form">
+    <h2 id="titulo">Entrar</h2>
+    <input name="nome" placeholder="Nome" hidden>
+    <input name="email" type="email" placeholder="E-mail" required>
+    <input name="senha" type="password" placeholder="Senha (mín. 8)" minlength="8" required>
+    <p id="msg" role="alert"></p>
+    <button id="enviar">Entrar</button>
+    <button type="button" id="trocar">Criar conta</button>
+    <button type="button" id="esqueci">Esqueci a senha</button>
+    <button type="button" id="fechar">Fechar</button>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
