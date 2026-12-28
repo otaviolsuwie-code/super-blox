@@ -1,28 +1,46 @@
-:root{--bg:#090805;--panel:#14120c;--line:#4a3d12;--gold:#ffd447;--text:#fff8e1;--dim:#aaa28a;color-scheme:dark}
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap');
+:root{--bg:#0a0906;--panel:#16130b;--field:#0f0d08;--line:#352d14;--gold:#ffcf33;--text:#fff8e6;--dim:#a89f85;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Outfit,sans-serif}
-h1,h2,.logo{font-family:'Chakra Petch',sans-serif;line-height:1.1}
-header,nav,main,footer{max-width:1100px;margin:auto;padding:16px}
-header{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.logo{font-size:1.6rem;color:var(--gold);text-decoration:none}
-#busca{flex:1;min-width:180px}
-input,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-button{cursor:pointer}button:hover{border-color:var(--gold)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-nav{display:flex;gap:8px;overflow-x:auto;padding-block:0}
-nav button{white-space:nowrap}
-nav .on,#enviar{background:var(--gold);border-color:var(--gold);color:#171200;font-weight:600}
-.banner{padding:36px 22px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(135deg,#3a2d00,#14120c)}
-.banner h1{font-size:clamp(1.8rem,6vw,3.4rem);color:var(--gold);margin:0;max-width:14ch}
-.filtros{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.filtros input[type=number]{width:110px}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#3b2e05,transparent 420px) var(--bg);color:var(--text);font:16px/1.5 Outfit,sans-serif;min-height:100vh}
+h1,h2,.logo{font-family:'Chakra Petch',sans-serif;line-height:1.15}
+h2{font-size:1.25rem;margin:24px 0 12px;padding-left:10px;border-left:4px solid var(--gold)}
+header,nav,main,footer{max-width:900px;margin:auto;padding:14px}
+header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.logo{font-size:1.5rem;color:var(--gold);text-decoration:none;margin-right:auto}
+#busca{order:5;width:100%}
+input,select,textarea,button{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 14px;max-width:100%;min-width:0}
+textarea{width:100%}
+button{cursor:pointer;background:var(--panel);font-weight:600}
+button:hover{border-color:var(--gold)}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#enviar,#salvar,#cupom button,#categoria button,.chat button,#detalhe button:first-of-type,nav .on{background:linear-gradient(135deg,#ffe27a,#f0b400);border-color:transparent;color:#1d1500}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px;scrollbar-width:none}
+nav button{white-space:nowrap;border-radius:99px;padding:8px 16px}
+.banner{padding:24px 20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#3d3006,#141108)}
+.banner h1{margin:0;font-size:1.7rem;color:var(--gold)}.banner p{margin:8px 0 0;color:var(--dim)}
+.filtros{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:.9rem;color:var(--dim)}
+.filtros input[type=number]{width:100px;padding:6px 10px}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{display:flex;flex-direction:column;text-align:left;padding:0 0 10px;overflow:hidden}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
-.card span{padding:4px 10px}
-.preco{font-weight:600;font-size:1.25rem;color:var(--gold)}
-s,footer{color:var(--dim)}s{font-size:.85rem}
-.fora{color:#ff8b8b}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:16px;width:min(92vw,520px)}
-dialog::backdrop{background:#000c}dialog img{max-width:100%}
-form{display:grid;gap:10px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0 0 12px;overflow:hidden;border-radius:16px}
+.card img,.card:not(:has(img))::before{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000}
+.card:not(:has(img))::before{content:"SUPER BLOX";display:grid;place-items:center;color:var(--line);font-family:'Chakra Petch'}
+.card span{padding:6px 10px 0}
+.card span:last-child{font-size:.75rem;color:var(--dim)}
+.card .preco{font-size:1.3rem;color:var(--gold)}
+.card span.fora{color:#ff8a8a}
+s,footer{color:var(--dim)}s{font-size:.8rem}
+footer{font-size:.85rem;border-top:1px solid var(--line);margin-top:32px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:18px;width:min(92vw,460px);padding:18px}
+dialog::backdrop{background:#000c}dialog img{width:100%;border-radius:12px}
+#detalhe button{width:100%;margin-top:8px}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#produto,#categoria,#cupom,#login,.item,.chat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+form h2{margin:0 0 4px}
+.item p{margin:0 0 10px;font-weight:600}
+.item button{margin:0 6px 8px 0;padding:8px 12px;font-size:.9rem}
+.item textarea{display:block;margin-bottom:8px}
+.chat input,.chat textarea{width:100%;margin:8px 0}
+.chat button{width:100%;margin-top:8px}
+.chat img{display:block;margin:10px auto;max-width:220px;width:100%;background:#fff;padding:8px;border-radius:12px}
+.bolha{background:var(--field)!important;border:1px solid var(--line)}
+[hidden]{display:none!important}
