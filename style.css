@@ -1,54 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap');
-:root{--bg:#090805;--panel:#17130a;--field:#0f0d07;--line:#4a3c10;--gold:#ffc928;--text:#fff;--dim:#b3a98c;color-scheme:dark}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap');
+:root{--bg:#060a1c;--panel:#0f1a45;--field:#0a1130;--line:#24509c;--gold:#ffc928;--text:#fff;--dim:#a9bbea;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.45 Nunito,sans-serif}
+body{margin:0;background:radial-gradient(circle at 50% 0,#17307a,transparent 520px) var(--bg);color:var(--text);font:600 16px/1.45 Nunito,sans-serif;min-height:100vh}
+body::before{content:"🎉 Feliz Ano Novo! Boas compras na SUPER BLOX 🎆";display:block;text-align:center;padding:10px;font-weight:900;font-size:.85rem;background:linear-gradient(90deg,#8d0b1f,#e31b3f,#8d0b1f);border-bottom:2px solid var(--gold)}
 h1,h2,.logo{font-weight:900;line-height:1.2}
-h2{font-size:1.2rem;margin:22px 0 12px;padding-left:10px;border-left:4px solid var(--gold)}
+h2{font-size:1.25rem;margin:24px 0 14px;padding-left:12px;border-left:5px solid #19d3f0}
 header,nav,main,footer{max-width:900px;margin:auto;padding:14px}
-header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:2px solid var(--line)}
-.logo{font-size:1.5rem;color:var(--gold);text-decoration:none;margin-right:auto}
+header{position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:22px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:radial-gradient(circle,#ff3b4f 4px,#ff3b4f55 6px,transparent 8px) 0 0/66px 14px,radial-gradient(circle,#ffd23f 4px,#ffd23f55 6px,transparent 8px) 22px 0/66px 14px,radial-gradient(circle,#fff 4px,#fff5 6px,transparent 8px) 44px 0/66px 14px;animation:pisca 1.2s steps(2) infinite}
+@keyframes pisca{50%{filter:hue-rotate(90deg) brightness(1.4)}}
+.logo{font-size:1.6rem;color:var(--gold);text-decoration:none;margin-right:auto;text-shadow:0 0 14px #ffc928aa,0 3px 0 #7a4b00}
 #busca{order:5;width:100%}
-input,select,textarea,button{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 14px;max-width:100%;min-width:0}
+input,select,textarea,button{font:inherit;color:var(--text);background:var(--field);border:2px solid var(--line);border-radius:14px;padding:11px 14px;max-width:100%;min-width:0}
 textarea{width:100%}
-button{cursor:pointer;background:var(--panel);font-weight:700}
-button:disabled{opacity:.5}
+button{cursor:pointer;background:var(--panel);font-weight:800}
+button:active{transform:translateY(2px)}button:disabled{opacity:.5}
 :focus-visible{outline:2px solid var(--gold)}
-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:0 0 auto;white-space:nowrap;border-radius:99px;padding:8px 16px}
-#enviar,#salvar,#cupom button,#categoria button,.chat button,nav .on{background:linear-gradient(#ffd84d,#f5a800);border-color:transparent;color:#221700}
-.banner{padding:22px 18px;border-radius:18px;border:2px solid var(--line);background:linear-gradient(135deg,#453505,#141005)}
-.banner h1{margin:0;font-size:1.5rem;color:var(--gold)}.banner p{margin:6px 0 0;color:var(--dim)}
-.filtros{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:.85rem;color:var(--dim)}
+nav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:0 0 auto;white-space:nowrap;border-radius:99px;padding:9px 18px}
+nav .on{background:linear-gradient(#4aa3ff,#1a62f0);border-color:#7cc0ff;box-shadow:0 4px 0 #0b2f80}
+#enviar,#salvar,#cupom button,#categoria button,.chat button,.card::after{background:linear-gradient(110deg,#ffb100 30%,#fff0a8 50%,#ffb100 70%) 0 0/250% 100%;border:0;color:#2a1800;font-weight:900;box-shadow:0 5px 0 #7a4700,0 0 18px #ffb10066;animation:brilho 2.5s linear infinite}
+@keyframes brilho{to{background-position:-250% 0}}
+.banner{padding:28px 20px;border-radius:22px;border:3px solid var(--gold);background:linear-gradient(135deg,#7b1fd1,#1a62f0 55%,#06b6d4);box-shadow:0 0 28px #1a62f099}
+.banner h1{margin:0;font-size:1.8rem;text-shadow:0 3px 0 #0005}.banner p{margin:8px 0 0}
+.filtros{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:.85rem;color:var(--dim)}
 .filtros input[type=number]{width:90px;padding:5px 10px}
-.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(min-width:700px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{display:flex;flex-direction:column;text-align:left;padding:0 0 10px;overflow:hidden;border:2px solid var(--line);border-radius:18px}
-.card img,.card:not(:has(img))::before{width:100%;aspect-ratio:3/2;object-fit:cover;background:#000}
-.card:not(:has(img))::before{content:"SUPER BLOX";display:grid;place-items:center;color:var(--line);font-weight:900}
+.card{display:flex;flex-direction:column;text-align:left;padding:0 0 14px;overflow:hidden;border:3px solid #2a7bd0;border-radius:22px;box-shadow:0 6px 0 #071236,0 0 18px #2a7bd055}
+.card img,.card:not(:has(img))::before{width:100%;aspect-ratio:3/2;object-fit:cover}
+.card:not(:has(img))::before{content:"SUPER BLOX";display:grid;place-items:center;background:linear-gradient(135deg,#7b1fd1,#06b6d4);font-weight:900}
 .card span{padding:6px 10px 0}
 .card span:last-child{font-size:.75rem;color:var(--dim)}
-.card .preco{font-size:1.35rem;font-weight:900;color:var(--gold)}
+.card .preco{font-size:1.5rem;font-weight:900}
 .card .fora{color:#ff8a8a}
-.card::after{content:"Ver detalhes";margin:auto 10px 0;padding:9px;border-radius:12px;text-align:center;background:linear-gradient(#ffd84d,#f5a800);color:#221700;font-weight:900;box-shadow:0 4px 0 #6d4a00}
-.card:has(.fora)::after{content:"Esgotado";background:#332d1e;color:var(--dim);box-shadow:none}
-s{color:var(--dim);font-size:.8rem;font-weight:500}
+.card::after{content:"🛒 Comprar";margin:auto 10px 0;padding:10px;border-radius:14px;text-align:center}
+.card:has(.fora)::after{content:"Esgotado";background:#33406b;color:var(--dim);box-shadow:none;animation:none}
+s{color:var(--dim);font-size:.8rem}
 footer{color:var(--dim);font-size:.85rem;border-top:2px solid var(--line);margin-top:32px}
-dialog{background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:18px;width:min(94vw,480px);padding:16px}
+dialog{background:var(--panel);color:var(--text);border:3px solid #2a7bd0;border-radius:22px;width:min(94vw,480px);padding:16px}
 dialog::backdrop{background:#000d}
-#detalhe{height:96vh;max-height:96vh}
+#detalhe{height:94vh;max-height:94vh}
 #detalhe[open]{display:flex;flex-direction:column}
 #detalhe>*{flex-shrink:0}
-#detalhe img{width:100%;border-radius:14px}
-#detalhe .preco{font-size:2rem;font-weight:900;color:var(--gold)}
-#detalhe ul{padding-left:18px}
+#detalhe img{width:100%;border-radius:16px}
+#detalhe .preco{font-size:2.3rem;font-weight:900;color:#4dff91}
+#detalhe::after{content:"COMO VOCÊ RECEBE\A\A 1️⃣ Pague com PIX\A 2️⃣ Login e senha aparecem em Meus pedidos\A 3️⃣ Entre e troque a senha";white-space:pre-wrap;order:1;margin:12px 0;padding:16px;border:2px solid #19d3f0;border-radius:18px;background:var(--field)}
 #detalhe button:last-child{order:-1;align-self:flex-end;margin-bottom:10px}
-#detalhe button:not(:last-child){position:sticky;bottom:0;margin-top:auto;padding:16px;font-size:1.15rem;text-transform:uppercase;background:#1fc45a;border:0}
+#detalhe button:not(:last-child){order:2;position:sticky;bottom:0;margin-top:auto;padding:18px;font-size:1.2rem;text-transform:uppercase;background:linear-gradient(135deg,#14a44d,#3ee684);border:0;box-shadow:0 0 24px #2fdd7599}
 form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-#produto,#categoria,#cupom,#login,.item,.chat{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+#produto,#categoria,#cupom,#login,.item,.chat{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 6px 0 #071236}
 form h2{margin:0}
 .item button{margin:0 6px 8px 0;padding:8px 12px;font-size:.9rem}
 .item textarea{display:block;margin-bottom:8px}
-.chat input,.chat textarea,.chat button{width:100%;margin-top:8px}
-.chat img{display:block;margin:10px auto;max-width:220px;width:100%;background:#fff;padding:8px;border-radius:12px}
-.bolha{background:var(--field)!important;border:1px solid var(--line)}
+.chat input,.chat textarea,.chat button{width:100%;margin-top:10px}
+.chat img{display:block;margin:16px auto;max-width:250px;width:100%;background:#fff;padding:14px;border-radius:18px;box-shadow:0 0 28px #4aa3ff88}
+.bolha{background:var(--field)!important;border:2px solid var(--line)}
 [hidden]{display:none!important}
