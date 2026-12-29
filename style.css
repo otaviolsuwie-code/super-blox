@@ -57,3 +57,11 @@ form h2{margin:0}
 .chat img{display:block;margin:16px auto;max-width:250px;width:100%;background:#fff;padding:14px;border-radius:18px;box-shadow:0 0 28px #4aa3ff88}
 .bolha{background:var(--field)!important;border:2px solid var(--line)}
 [hidden]{display:none!important}
+.card span:not(.preco):not(.fora):not(:last-child){font-weight:900;text-transform:uppercase;font-size:.9rem}
+#detalhe{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+#detalhe h2{border:0;padding:0;font-size:1.5rem;text-transform:uppercase}
+#detalhe ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#detalhe ul::before{content:"📋 FICHA DA CONTA";grid-column:1/-1;color:#19d3f0;font-weight:900}
+#detalhe li{background:var(--field);border:2px solid var(--line);border-radius:14px;padding:12px;font-weight:900}
+.chat:has(input)::before{content:"✅ Pedido criado  ➜  🔵 Pagamento  ➜  ⚪ Entrega";display:block;white-space:pre-wrap;text-align:center;font-size:.8rem;margin-bottom:14px}
+.chat textarea+button{background:#2f7cf6;color:#fff;box-shadow:none;animation:none}
