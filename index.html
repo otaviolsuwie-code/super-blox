@@ -1014,35 +1014,7 @@ function baixarEstoquePorCompra(produtos, itensPagos) {
           pendenteCompra = { prod: carrinho[0], nome, email };
           return abrirAuth('cadastro', nome, email, 'Crie sua conta ou faça login para concluir.');
         }
-              if (acao === 'confirmar-pix') {
-        if (!pedidoPendentePix) return mostrarTela('telaPedidos');
-        const produtos = getProdutos();
-        const peds = ler(K_PED, []);
-        const baixas = baixarEstoquePorCompra(produtos, pedidoPendentePix.itens);
 
-        pedidoPendentePix.itens.forEach((it, idx) => {
-          const entregues = baixas[idx]?.entregues || [];
-          peds.unshift({
-            id: String(Date.now() + Math.random()),
-            email: pedidoPendentePix.email,
-            produtoNome: `${it.produtoNome} (${it.qtd || 1}x)`,
-            total: it.total,
-            metodo,
-            credentials: entregues.length ? entregues.join('\n') : (it.credentials || ''),
-            data: new Date().toLocaleString('pt-BR')
-          });
-        });
-
-        salvar(K_PROD, produtos);
-        salvar(K_PED, peds);
-        pedidoPendentePix = null;
-        carrinho = [];
-        desconto = 0;
-        renderCheckout();
-        renderPedidos();
-        renderVitrine();
-        mostrarTela('telaPedidos');
-        return avisar('Pagamento confirmado! Estoque baixado e entrega liberada.');
       }
 
         if (!nome || !email.includes('@')) return avisar('Preencha nome e e-mail.');
