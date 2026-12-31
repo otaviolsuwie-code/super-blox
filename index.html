@@ -6,25 +6,141 @@
   <title>Super Blox — Loja</title>
   <link rel="stylesheet" href="./tema-rdblox.css">
   <style>
-    .wrap-site { max-width: 1120px; margin: 0 auto; padding: 14px 14px 96px; }
-    .hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; position: sticky; top: 10px; z-index: 20; }
-    .hdr-left, .hdr-right { display: flex; align-items: center; gap: 8px; }
-    .pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(155,77,255,0.35); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
-    .dot-on { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 6px; }
-    .logo-center { font-weight: 900; letter-spacing: 0.06em; padding: 6px 14px; border-radius: 999px; background: #1c0b36; border: 1px solid rgba(155,77,255,0.5); }
-    .search-input { width: 100%; margin: 14px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(155,77,255,0.38); background: #140826; color: #fff; }
-    .discord-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #140826; border: 1px solid rgba(155,77,255,0.38); margin: 12px 0 18px; }
-    .sec-title { margin: 22px 0 4px; font-size: 1.15rem; font-weight: 800; }
-    .sec-sub { margin: 0 0 12px; color: #b7a8d6; font-size: 0.85rem; }
+    :root {
+      --bg-dark: #090312;
+      --bg-card: #140826;
+      --bg-card-2: #1c0b36;
+      --purple: #7c2ae8;
+      --purple-bright: #9b4dff;
+      --border-purple: rgba(155, 77, 255, 0.42);
+      --text-main: #f6f2ff;
+      --text-muted: #c2b4e0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(124, 42, 232, 0.35), transparent 55%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .wrap-site { max-width: 1120px; margin: 0 auto; padding: 12px 12px 96px; }
+
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(16, 6, 31, 0.96);
+      border: 1px solid var(--border-purple);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hdr-left, .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .pill {
+      background: #1d0c38;
+      border: 1px solid var(--border-purple);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .dot-on { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 5px; }
+
+    .logo-center {
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #28104d;
+      border: 1px solid rgba(155,77,255,0.6);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .btn-comprar {
+      background: linear-gradient(90deg, var(--purple), var(--purple-bright));
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-purple);
+      background: #140826;
+      color: #fff;
+    }
+
+    .discord-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #140826;
+      border: 1px solid var(--border-purple);
+      margin: 12px 0 18px;
+      color: #fff;
+    }
+
+    .sec-title { margin: 22px 0 4px; font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .sec-sub { margin: 0 0 12px; color: var(--text-muted); font-size: 0.85rem; }
+
+    .grid-produtos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 900px) { .grid-produtos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+
+    .card-produto {
+      background: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #fff;
+    }
+
     .preco-riscado { text-decoration: line-through; color: #9c8bc2; font-size: 0.85rem; margin-right: 6px; }
-    .selos-card { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #d8c8ff; }
-    .selos-card span { background: rgba(124,42,232,0.22); border-radius: 6px; padding: 3px 6px; }
+    .preco-pix, .valorzao { color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .selos-card { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #e2d6ff; }
+    .selos-card span { background: rgba(124,42,232,0.28); border-radius: 6px; padding: 3px 6px; }
+
+    .checkout-box { margin-top: 28px; padding: 16px; border-radius: 18px; background: #140826; border: 1px solid var(--border-purple); color: #fff; }
+    .checkout-grid { display: grid; gap: 14px; }
+    @media (min-width: 900px) { .checkout-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+
+    .bloco-info, .resumo-pedido { background: var(--bg-card-2); border: 1px solid var(--border-purple); border-radius: 16px; padding: 14px; color: #fff; }
+    .campo { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-purple); background: #0b0416; color: #fff; margin-bottom: 10px; }
+    .upsell-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: #140826; border: 1px solid rgba(155,77,255,0.25); margin-top: 8px; color: #fff; }
+
     dialog#detalhe { width: min(920px, 94vw); max-height: 90vh; border: 1px solid rgba(155,77,255,0.45); border-radius: 18px; background: #120622; color: #fff; padding: 16px; }
     dialog#detalhe::backdrop { background: rgba(0,0,0,0.75); }
-    .checkout-box { margin-top: 28px; padding: 16px; border-radius: 18px; background: #140826; border: 1px solid rgba(155,77,255,0.38); }
-    .campo { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(155,77,255,0.35); background: #0b0416; color: #fff; margin-bottom: 10px; }
-    .upsell-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: #1c0b36; margin-top: 8px; }
-    .suporte-fab { position: fixed; right: 16px; bottom: 16px; z-index: 15; border: 0; border-radius: 999px; padding: 11px 16px; background: #7c2ae8; color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+
+    .suporte-fab { position: fixed; right: 16px; bottom: 16px; z-index: 25; border: 0; border-radius: 999px; padding: 11px 16px; background: #7c2ae8; color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
   </style>
 </head>
 <body>
@@ -43,7 +159,7 @@
 
     <input id="campoBusca" class="search-input" type="search" placeholder="Buscar contas, frutas, Robux ou passes...">
 
-    <section class="banner-categoria" style="padding:22px;background:linear-gradient(135deg,#3b1178,#140826);">
+    <section style="padding:22px;border-radius:18px;border:1px solid rgba(155,77,255,0.42);background:linear-gradient(135deg,#3b1178,#140826);box-shadow:0 0 28px rgba(124,42,232,0.28);">
       <div style="font-weight:900;font-size:1.35rem;">🔥 OFERTAS &amp; CONTAS BLOX FRUITS</div>
       <div style="color:#d8c8ff;font-size:0.9rem;margin-top:4px;">Vitrine organizada por categoria com destaque no Pix</div>
     </section>
@@ -51,7 +167,7 @@
     <section class="discord-box">
       <div>
         <strong>🎉 Comunidade &amp; Suporte no Discord</strong>
-        <div style="color:#b7a8d6;font-size:0.85rem;">Tire dúvidas e acompanhe novidades após o pedido</div>
+        <div style="color:#c2b4e0;font-size:0.85rem;">Tire dúvidas e acompanhe novidades após o pedido</div>
       </div>
       <a class="btn-comprar" href="#checkout" style="text-decoration:none;">Ir ao checkout</a>
     </section>
@@ -94,7 +210,7 @@
           <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
             <span>Subtotal</span><span id="subtotalTxt">R$ 0,00</span>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:0.9rem;color:#b7a8d6;">
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;color:#c2b4e0;">
             <span>Descontos</span><span id="descontoTxt">R$ 0,00</span>
           </div>
           <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-top:6px;">
@@ -199,7 +315,7 @@
           <div class="upsell-item">
             <div>
               <div style="font-size:0.85rem;font-weight:700;">${i.name}</div>
-              <div style="font-size:0.8rem;color:#b7a8d6;">${brl(i.price * i.qtd)}</div>
+              <div style="font-size:0.8rem;color:#c2b4e0;">${brl(i.price * i.qtd)}</div>
             </div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="pill" onclick="alterarQtd('${i.id}',-1)">-</button>
@@ -221,7 +337,7 @@
 
       document.querySelector('#upsells').innerHTML = PRODUTOS.slice(0, 2).map((p) => `
         <div class="upsell-item">
-          <div style="font-size:0.8rem;"><strong>${p.name}</strong><br><span style="color:#b7a8d6;">${brl(p.price)}</span></div>
+          <div style="font-size:0.8rem;"><strong>${p.name}</strong><br><span style="color:#c2b4e0;">${brl(p.price)}</span></div>
           <button type="button" class="btn-comprar" onclick="addCarrinho('${p.id}')">+ Adicionar</button>
         </div>
       `).join('');
