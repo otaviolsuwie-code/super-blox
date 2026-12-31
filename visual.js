@@ -103,3 +103,19 @@ abrir = p => {
     comprar));
 };
 })();
+// Visual da loja: banner e grade
+document.head.append(Object.assign(document.createElement('style'), { textContent: `
+.banner{background:url(banner.jpg) center/cover no-repeat!important;aspect-ratio:2/1;padding:0!important;min-height:0;border:2px solid var(--line)!important;border-radius:18px!important}
+.banner>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#vitrine h2{display:block;text-align:center;border:0;padding:0;margin:28px 0 14px;font-size:1.35rem;text-transform:uppercase}
+#vitrine h2::before{display:none}
+#vitrine h2::after{content:'';display:block;width:60px;height:3px;margin:8px auto 0;background:#ffca28;border-radius:3px}
+.grade{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;gap:10px!important}
+@media(min-width:700px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.grade .card{max-width:none!important;width:auto!important;border-radius:16px!important}
+.grade .card img{aspect-ratio:auto!important;height:auto!important}
+.card .valor{font-size:1.25rem!important}
+.card .valor::after{content:' no Pix';font-size:.7rem;opacity:.7}
+.grade .card button{font-size:.85rem!important;padding:11px 4px!important}
+.grade .card button:not(:disabled){background:linear-gradient(110deg,#1668ff,#19c8ff);color:#fff;border:0}
+` }));
