@@ -94,6 +94,26 @@
       color: #fff;
     }
 
+    .banner-hero {
+      border-radius: 18px;
+      border: 1px solid var(--border-purple);
+      overflow: hidden;
+      background: #140826;
+      box-shadow: 0 0 28px rgba(124,42,232,0.28);
+    }
+
+    .banner-hero img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .banner-legenda {
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(20,8,38,0.95), rgba(12,4,24,0.98));
+    }
+
     .discord-box {
       display: flex;
       align-items: center;
@@ -159,9 +179,12 @@
 
     <input id="campoBusca" class="search-input" type="search" placeholder="Buscar contas, frutas, Robux ou passes...">
 
-    <section style="padding:22px;border-radius:18px;border:1px solid rgba(155,77,255,0.42);background:linear-gradient(135deg,#3b1178,#140826);box-shadow:0 0 28px rgba(124,42,232,0.28);">
-      <div style="font-weight:900;font-size:1.35rem;">🔥 OFERTAS &amp; CONTAS BLOX FRUITS</div>
-      <div style="color:#d8c8ff;font-size:0.9rem;margin-top:4px;">Vitrine organizada por categoria com destaque no Pix</div>
+    <section class="banner-hero">
+      <img src="./banner.jpg" alt="Super Blox — Ofertas e Contas Blox Fruits">
+      <div class="banner-legenda">
+        <div style="font-weight:900;font-size:1.15rem;">🔥 OFERTAS &amp; CONTAS BLOX FRUITS</div>
+        <div style="color:#d8c8ff;font-size:0.85rem;">Vitrine organizada por categoria com destaque no Pix</div>
+      </div>
     </section>
 
     <section class="discord-box">
