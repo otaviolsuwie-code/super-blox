@@ -32,6 +32,17 @@
     .wrap-site { max-width: 1120px; margin: 0 auto; padding: 12px 12px 100px; }
     .oculto { display: none !important; }
 
+    .err-bar {
+      background: #7f1d1d;
+      color: #fff;
+      border: 1px solid #f87171;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
     .hdr {
       display: flex;
       align-items: center;
@@ -40,8 +51,8 @@
       padding: 8px 10px;
       position: sticky;
       top: 8px;
-      z-index: 30;
-      background: rgba(16, 6, 31, 0.96);
+      z-index: 40;
+      background: rgba(16, 6, 31, 0.98);
       border: 1px solid var(--border-purple);
       border-radius: 999px;
       backdrop-filter: blur(10px);
@@ -204,8 +215,8 @@
     .overlay {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(5, 2, 12, 0.84);
+      z-index: 999;
+      background: rgba(5, 2, 12, 0.88);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -246,7 +257,7 @@
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 25;
+      z-index: 35;
       border: 0;
       border-radius: 999px;
       padding: 11px 16px;
@@ -261,17 +272,19 @@
 </head>
 <body>
   <div class="wrap-site">
+    <div id="errBar" class="err-bar oculto"></div>
+
     <header class="hdr">
       <div class="hdr-left">
-        <button type="button" class="pill" id="btnBuscarTopo">🔍</button>
+        <button type="button" class="pill" data-acao="buscar">🔍</button>
         <span class="pill"><span class="dot-on"></span>Online</span>
       </div>
-      <div class="logo-center" id="btnInicio">SUPER BLOX</div>
+      <div class="logo-center" data-acao="inicio">SUPER BLOX</div>
       <div class="hdr-right">
-        <button type="button" class="pill oculto" id="btnAbrirAdm">⚙️ ADM</button>
-        <button type="button" class="pill oculto" id="btnMeusPedidos">📦 Pedidos</button>
-        <button type="button" class="pill" id="btnEntrar">Entrar</button>
-        <button type="button" class="btn-comprar" id="btnCarrinho">🛒 <span id="qtdCarrinho">0</span></button>
+        <button type="button" class="pill oculto" data-acao="adm" id="btnAbrirAdm">⚙️ ADM</button>
+        <button type="button" class="pill oculto" data-acao="pedidos" id="btnMeusPedidos">📦 Pedidos</button>
+        <button type="button" class="pill" data-acao="conta" id="btnEntrar">Entrar</button>
+        <button type="button" class="btn-comprar" data-acao="carrinho" id="btnCarrinho">🛒 <span id="qtdCarrinho">0</span></button>
       </div>
     </header>
 
@@ -301,7 +314,7 @@
 
     <section id="telaCheckout" class="painel-box oculto">
       <div class="fluxo-topo">
-        <button type="button" class="pill" id="btnVoltarLoja">← Voltar à loja</button>
+        <button type="button" class="pill" data-acao="inicio">← Voltar à loja</button>
         <div class="passos-barra">
           <span class="passo-tag">1. Produto ✓</span>
           <span class="passo-tag">2. Conta ✓</span>
@@ -315,8 +328,8 @@
           <div class="bloco-info">
             <strong>1. Como você quer pagar?</strong>
             <div style="display:flex;gap:8px;margin-top:10px;">
-              <button type="button" class="btn-comprar" id="payPix" style="flex:1;">Pix (Ativo)</button>
-              <button type="button" class="pill" id="payCard" style="flex:1;">Cartão</button>
+              <button type="button" class="btn-comprar" data-acao="pay-pix" id="payPix" style="flex:1;">Pix (Ativo)</button>
+              <button type="button" class="pill" data-acao="pay-card" id="payCard" style="flex:1;">Cartão</button>
             </div>
           </div>
 
@@ -325,7 +338,7 @@
             <div style="margin-top:10px;">
               <input id="cliNome" class="campo" type="text" placeholder="Seu nome">
               <input id="cliEmail" class="campo" type="email" placeholder="E-mail da conta">
-              <button type="button" class="btn-comprar" id="btnPagar" style="width:100%;">Confirmar e Pagar <span id="totalBotao">R$ 0,00</span></button>
+              <button type="button" class="btn-comprar" data-acao="pagar" id="btnPagar" style="width:100%;">Confirmar e Pagar <span id="totalBotao">R$ 0,00</span></button>
             </div>
           </div>
         </div>
@@ -336,7 +349,7 @@
 
           <div style="display:flex;gap:8px;margin:10px 0;">
             <input id="cupomInput" class="campo" type="text" placeholder="Cupom (ex: SUPER10)" style="margin:0;">
-            <button type="button" class="btn-comprar" id="btnAplicarCupom">Aplicar</button>
+            <button type="button" class="btn-comprar" data-acao="cupom" id="btnAplicarCupom">Aplicar</button>
           </div>
 
           <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
@@ -354,7 +367,7 @@
 
     <section id="telaPedidos" class="painel-box oculto">
       <div class="fluxo-topo">
-        <button type="button" class="pill" id="btnVoltarDePedidos">← Voltar à loja</button>
+        <button type="button" class="pill" data-acao="inicio">← Voltar à loja</button>
         <strong>📦 Meus Pedidos &amp; Entregas</strong>
       </div>
       <div id="listaPedidos"></div>
@@ -362,7 +375,7 @@
 
     <section id="telaAdm" class="painel-box oculto">
       <div class="fluxo-topo">
-        <button type="button" class="pill" id="btnVoltarDeAdm">← Voltar à loja</button>
+        <button type="button" class="pill" data-acao="inicio">← Voltar à loja</button>
         <strong>⚙️ Painel ADM — Gerenciar Loja</strong>
       </div>
 
@@ -370,7 +383,7 @@
         <strong id="tituloFormAdm">+ Cadastrar novo produto</strong>
         <input type="hidden" id="admProdId">
         <div style="margin-top:10px;">
-          <input id="admTitulo" class="campo" type="text" placeholder="Título do produto (ex: Conta Level 2800 + Kitsune)">
+          <input id="admTitulo" class="campo" type="text" placeholder="Título do produto">
           <div style="display:flex;gap:8px;">
             <input id="admPreco" class="campo" type="number" step="0.01" placeholder="Preço atual (ex: 19.90)">
             <input id="admPrecoAntigo" class="campo" type="number" step="0.01" placeholder="Preço riscado (opcional)">
@@ -381,10 +394,10 @@
             <input id="admImgFile" type="file" accept="image/*" style="display:none;">
           </label>
           <textarea id="admDesc" class="campo" rows="3" placeholder="Descrição visível para todos os clientes"></textarea>
-          <textarea id="admCredenciais" class="campo" rows="3" placeholder="🔒 Credenciais entregues APÓS a compra (ex: Usuário: xxx | Senha: yyy)"></textarea>
+          <textarea id="admCredenciais" class="campo" rows="3" placeholder="🔒 Credenciais entregues APÓS a compra"></textarea>
           <div style="display:flex;gap:8px;">
-            <button type="button" class="btn-comprar" id="btnSalvarProduto" style="flex:1;">Salvar produto</button>
-            <button type="button" class="pill oculto" id="btnCancelarEdicao">Cancelar edição</button>
+            <button type="button" class="btn-comprar" data-acao="salvar-prod" style="flex:1;">Salvar produto</button>
+            <button type="button" class="pill oculto" data-acao="cancelar-edit" id="btnCancelarEdicao">Cancelar edição</button>
           </div>
         </div>
       </div>
@@ -399,7 +412,7 @@
   <div id="modalDetalhe" class="overlay oculto">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <button type="button" class="pill" id="btnFecharDetalhe">← Voltar</button>
+        <button type="button" class="pill" data-acao="fechar-detalhe">← Voltar</button>
         <span style="font-size:12px;color:#c2b4e0;">Detalhes do pacote</span>
       </div>
       <div id="conteudoDetalhe"></div>
@@ -410,22 +423,22 @@
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong style="font-size:1.05rem;">Sua conta Super Blox</strong>
-        <button type="button" class="pill" id="btnFecharConta">✕</button>
+        <button type="button" class="pill" data-acao="fechar-conta">✕</button>
       </div>
       <p id="avisoConta" style="font-size:0.85rem;color:#c2b4e0;margin:8px 0;">
         Crie sua conta para concluir a compra e receber os dados do produto.
       </p>
 
       <div class="tabs-auth">
-        <button type="button" class="btn-comprar" id="tabCadastro">Criar conta</button>
-        <button type="button" class="pill" id="tabLogin">Já tenho conta</button>
+        <button type="button" class="btn-comprar" data-acao="tab-cadastro" id="tabCadastro">Criar conta</button>
+        <button type="button" class="pill" data-acao="tab-login" id="tabLogin">Já tenho conta</button>
       </div>
 
       <div id="boxAuth">
         <input id="authNome" class="campo" type="text" placeholder="Seu nome ou nick">
         <input id="authEmail" class="campo" type="email" placeholder="Seu e-mail">
         <input id="authSenha" class="campo" type="password" placeholder="Crie uma senha (mín. 4 caracteres)">
-        <button type="button" class="btn-comprar" id="btnSubmitConta" style="width:100%;">Criar conta e continuar</button>
+        <button type="button" class="btn-comprar" data-acao="submit-conta" id="btnSubmitConta" style="width:100%;">Criar conta e continuar</button>
       </div>
     </div>
   </div>
@@ -433,12 +446,19 @@
   <a class="suporte-fab" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">💬 Suporte</a>
 
   <script>
-    const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
+    window.addEventListener('error', (ev) => {
+      const bar = document.getElementById('errBar');
+      if (bar) {
+        bar.textContent = 'Erro JS: ' + (ev.message || 'falha no script');
+        bar.classList.remove('oculto');
+      }
+    });
 
-    const KEY_PRODUTOS = 'sb_produtos_v2';
-    const KEY_USERS = 'sb_users_v2';
-    const KEY_SESSION = 'sb_session_v2';
-    const KEY_PEDIDOS = 'sb_pedidos_v2';
+    const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
+    const KEY_PRODUTOS = 'sb_produtos_v3';
+    const KEY_USERS = 'sb_users_v3';
+    const KEY_SESSION = 'sb_session_v3';
+    const KEY_PEDIDOS = 'sb_pedidos_v3';
 
     const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -450,7 +470,7 @@
         promo_price: 19.90,
         image: '',
         description: 'Conta com nível máximo e 1 a 2 frutas permanentes no inventário.',
-        credentials: 'Usuário: ExemploBlox01 | Senha: TrocarSenha123 (Edite no Painel ADM)'
+        credentials: 'Usuário: ExemploBlox01 | Senha: TrocarSenha123'
       },
       {
         id: '2',
@@ -459,7 +479,7 @@
         promo_price: 24.90,
         image: '',
         description: 'Conta focada em frutas míticas garantidas.',
-        credentials: 'Usuário: ExemploMitica02 | Senha: TrocarSenha456 (Edite no Painel ADM)'
+        credentials: 'Usuário: ExemploMitica02 | Senha: TrocarSenha456'
       }
     ];
 
@@ -479,35 +499,30 @@
       }
     };
     const salvarSeguro = (k, val) => {
-      try {
-        localStorage.setItem(k, JSON.stringify(val));
-      } catch {
-        memStore[k] = val;
-      }
+      try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
+      memStore[k] = val;
     };
     const removerSeguro = (k) => {
-      try {
-        localStorage.removeItem(k);
-      } catch {}
+      try { localStorage.removeItem(k); } catch {}
       delete memStore[k];
     };
 
-    function getProdutos() {
+    const getProdutos = () => {
       const lista = lerSeguro(KEY_PRODUTOS, null);
-      if (!lista || !Array.isArray(lista) || !lista.length) {
+      if (!Array.isArray(lista) || !lista.length) {
         salvarSeguro(KEY_PRODUTOS, PRODUTOS_INICIAIS);
         return PRODUTOS_INICIAIS;
       }
       return lista;
-    }
+    };
+    const getSessao = () => lerSeguro(KEY_SESSION, null);
+    const isAdmin = (u) => Boolean(u && (u.isAdmin || ADMIN_EMAILS.includes((u.email || '').toLowerCase())));
 
-    function getSessao() {
-      return lerSeguro(KEY_SESSION, null);
-    }
-
-    function isAdmin(user) {
-      if (!user) return false;
-      return Boolean(user.isAdmin) || ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+    function mostrarSecao(id) {
+      ['telaLoja', 'telaCheckout', 'telaPedidos', 'telaAdm'].forEach((s) => {
+        document.getElementById(s).classList.toggle('oculto', s !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function atualizarTopo() {
@@ -517,7 +532,7 @@
       const btnPed = document.getElementById('btnMeusPedidos');
 
       if (u) {
-        btnEntrar.textContent = `👤 ${u.nome.split(' ')[0]} (Sair)`;
+        btnEntrar.textContent = `👤 ${(u.nome || u.email).split(' ')[0]} (Sair)`;
         btnPed.classList.remove('oculto');
         btnAdm.classList.toggle('oculto', !isAdmin(u));
         document.getElementById('cliNome').value = u.nome || '';
@@ -529,29 +544,8 @@
       }
     }
 
-    function mostrarSecao(nome) {
-      ['telaLoja', 'telaCheckout', 'telaPedidos', 'telaAdm'].forEach((id) => {
-        document.getElementById(id).classList.add('oculto');
-      });
-      document.getElementById(nome).classList.remove('oculto');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function abrirModalConta(modo = 'cadastro', preNome = '', preEmail = '', msg = '') {
-      alternarModoAuth(modo);
-      document.getElementById('authNome').value = preNome || '';
-      document.getElementById('authEmail').value = preEmail || '';
-      document.getElementById('authSenha').value = '';
-      document.getElementById('avisoConta').textContent =
-        msg || 'Crie sua conta gratuita para concluir a compra do produto selecionado.';
-      document.getElementById('modalConta').classList.remove('oculto');
-    }
-
-    function fecharModalConta() {
-      document.getElementById('modalConta').classList.add('oculto');
-    }
-
     function alternarModoAuth(modo) {
       modoAuth = modo;
       const isCad = modo === 'cadastro';
-      document.getElementById('tabCadastro').classNam
+      document.getElementById('tabCadastro').className = isCad ? 'btn-comprar' : 'pill';
+      document.getElementById('tabLogin').className = !isCad ? 'btn-comprar'
