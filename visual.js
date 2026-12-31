@@ -7,13 +7,9 @@ css.textContent = `
 .grade .card,#detalhe .grade button.card{position:relative!important;min-width:0;width:auto;overflow:hidden;border-radius:14px;box-shadow:none}
 .grade .card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .grade .card button{width:100%;padding:10px 4px;font-size:.9rem}
-.selos{position:absolute;top:6px;left:6px;right:6px;display:flex;justify-content:space-between;gap:4px;pointer-events:none}
-.selo{background:#e11d48;color:#fff;font-size:.75rem;font-weight:900;padding:3px 8px;border-radius:8px}
-.selo.ultima{background:#ffca28;color:#2a1800;margin-left:auto}
+.selos{position:absolute;top:8px;left:8px;pointer-events:none}
+.selo{background:#e11d48;color:#fff;font-size:.72rem;font-weight:900;padding:3px 8px;border-radius:8px}
 #detalhe img{max-width:100%}
-.rodape{margin:32px 0 0;padding:24px 16px;border-top:2px solid var(--line);display:grid;gap:14px;text-align:center}
-.rodape a{color:inherit;font-weight:900}
-.rodape p{margin:0;opacity:.8;font-size:.9rem}
 `;
 document.head.append(css);
 
@@ -24,20 +20,19 @@ const novo = (tag, classe, texto) => {
   return e;
 };
 
-// Selos de desconto e de última unidade nos cards
+// Selo de última unidade (o desconto já é feito no index.html)
 try {
   const base = card;
   card = p => {
     const c = base(p);
-    const selos = novo('span', 'selos');
-    const preco = Number(p.price), promo = Number(p.promo_price);
-    if (p.promo_price && promo < preco)
-      selos.append(novo('span', 'selo', `-${Math.round((1 - promo / preco) * 100)}%`));
-    if (p.stock === 1) selos.append(novo('span', 'selo ultima', 'Última unidade'));
-    c.append(selos);
+    if (p.stock === 1) {
+      const selos = novo('div', 'selos');
+      selos.append(novo('div', 'selo', 'Última unidade'));
+      c.append(selos);
+    }
     return c;
   };
-} catch (e) { console.warn('Selos não aplicados:', e); }
+} catch (e) { console.warn('Selo não aplicado:', e); }
 
 // Com poucos produtos, evita mostrar o mesmo item em três seções
 function arrumar() {
@@ -52,15 +47,4 @@ function arrumar() {
 }
 new MutationObserver(arrumar).observe(document.body, { childList: true, subtree: true });
 arrumar();
-
-// Rodapé
-const rodape = novo('footer', 'rodape');
-const pedidos = novo('a', '', 'Meus pedidos');
-pedidos.href = 'pedidos.html';
-rodape.append(
-  novo('strong', '', 'SUPER BLOX'),
-  novo('p', '', 'Pague com Pix e receba o login em Meus pedidos.'),
-  pedidos,
-  novo('p', '', 'Loja sem vínculo com a Roblox Corporation.'));
-document.body.append(rodape);
 })();
