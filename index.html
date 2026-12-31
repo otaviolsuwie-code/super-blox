@@ -201,7 +201,6 @@
     .bloco-info { background: var(--bg-card-2); border: 1px solid var(--border-purple); border-radius: 16px; padding: 14px; color: #fff; margin-bottom: 12px; }
     .item-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: #140826; border: 1px solid rgba(155,77,255,0.25); margin-top: 8px; color: #fff; }
 
-    /* Overlay modal customizado (100% compatível no Chrome Android) */
     .overlay {
       position: fixed;
       inset: 0;
@@ -276,7 +275,6 @@
       </div>
     </header>
 
-    <!-- TELA 1: VITRINE (ABERTA PARA TODOS VEREM OS PRODUTOS) -->
     <main id="telaLoja">
       <input id="campoBusca" class="search-input" type="search" placeholder="Buscar contas, frutas, Robux ou passes...">
 
@@ -301,7 +299,6 @@
       <div id="vitrine" class="grid-produtos"></div>
     </main>
 
-    <!-- TELA 2: CHECKOUT (SÓ APARECE APÓS ESCOLHER PRODUTO + TER CONTA) -->
     <section id="telaCheckout" class="painel-box oculto">
       <div class="fluxo-topo">
         <button type="button" class="pill" id="btnVoltarLoja">← Voltar à loja</button>
@@ -355,7 +352,6 @@
       </div>
     </section>
 
-    <!-- TELA 3: MEUS PEDIDOS (ONDE O CLIENTE VÊ AS CREDENCIAIS APÓS COMPRAR) -->
     <section id="telaPedidos" class="painel-box oculto">
       <div class="fluxo-topo">
         <button type="button" class="pill" id="btnVoltarDePedidos">← Voltar à loja</button>
@@ -364,7 +360,6 @@
       <div id="listaPedidos"></div>
     </section>
 
-    <!-- TELA 4: PAINEL ADM (CRIAR PRODUTOS + CREDENCIAIS SECRETAS) -->
     <section id="telaAdm" class="painel-box oculto">
       <div class="fluxo-topo">
         <button type="button" class="pill" id="btnVoltarDeAdm">← Voltar à loja</button>
@@ -401,7 +396,6 @@
     </section>
   </div>
 
-  <!-- MODAL 1: DETALHE DO PRODUTO (PEDE NOME E E-MAIL E DIRECIONA PARA CRIAR CONTA) -->
   <div id="modalDetalhe" class="overlay oculto">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -412,7 +406,6 @@
     </div>
   </div>
 
-  <!-- MODAL 2: CRIAR CONTA / ENTRAR -->
   <div id="modalConta" class="overlay oculto">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -437,11 +430,9 @@
     </div>
   </div>
 
-  <!-- BOTÃO FLUTUANTE DE SUPORTE COM SEU LINK DO DISCORD -->
   <a class="suporte-fab" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">💬 Suporte</a>
 
   <script>
-    // Coloque aqui seu e-mail para sempre ter acesso ADM (além da 1ª conta criada no aparelho)
     const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
 
     const KEY_PRODUTOS = 'sb_produtos_v2';
@@ -478,27 +469,40 @@
     let modoAuth = 'cadastro';
     let produtoPendenteCompra = null;
 
-    const lerJson = (k, fallback) => {
+    const memStore = {};
+    const lerSeguro = (k, fallback) => {
       try {
         const raw = localStorage.getItem(k);
         return raw ? JSON.parse(raw) : fallback;
       } catch {
-        return fallback;
+        return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : fallback;
       }
     };
-    const salvarJson = (k, val) => localStorage.setItem(k, JSON.stringify(val));
+    const salvarSeguro = (k, val) => {
+      try {
+        localStorage.setItem(k, JSON.stringify(val));
+      } catch {
+        memStore[k] = val;
+      }
+    };
+    const removerSeguro = (k) => {
+      try {
+        localStorage.removeItem(k);
+      } catch {}
+      delete memStore[k];
+    };
 
     function getProdutos() {
-      const lista = lerJson(KEY_PRODUTOS, null);
+      const lista = lerSeguro(KEY_PRODUTOS, null);
       if (!lista || !Array.isArray(lista) || !lista.length) {
-        salvarJson(KEY_PRODUTOS, PRODUTOS_INICIAIS);
+        salvarSeguro(KEY_PRODUTOS, PRODUTOS_INICIAIS);
         return PRODUTOS_INICIAIS;
       }
       return lista;
     }
 
     function getSessao() {
-      return lerJson(KEY_SESSION, null);
+      return lerSeguro(KEY_SESSION, null);
     }
 
     function isAdmin(user) {
@@ -535,8 +539,19 @@
 
     function abrirModalConta(modo = 'cadastro', preNome = '', preEmail = '', msg = '') {
       alternarModoAuth(modo);
-      if (preNome) document.getElementById('authNome').value = preNome;
-      if (preEmail) document.getElementById('authEmail').value = preEmail;
+      document.getElementById('authNome').value = preNome || '';
+      document.getElementById('authEmail').value = preEmail || '';
       document.getElementById('authSenha').value = '';
       document.getElementById('avisoConta').textContent =
-        msg || 'Crie sua conta gratuita para concluir a compra do produto 
+        msg || 'Crie sua conta gratuita para concluir a compra do produto selecionado.';
+      document.getElementById('modalConta').classList.remove('oculto');
+    }
+
+    function fecharModalConta() {
+      document.getElementById('modalConta').classList.add('oculto');
+    }
+
+    function alternarModoAuth(modo) {
+      modoAuth = modo;
+      const isCad = modo === 'cadastro';
+      document.getElementById('tabCadastro').classNam
