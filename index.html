@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Super Blox — Loja</title>
-  <link rel="stylesheet" href="./tema-rdblox.css">
   <style>
     :root {
       --bg-dark: #090312;
@@ -15,7 +14,10 @@
       --border-purple: rgba(155, 77, 255, 0.42);
       --text-main: #f6f2ff;
       --text-muted: #c2b4e0;
+      --green-ok: #22c55e;
     }
+
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -27,7 +29,7 @@
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    .wrap-site { max-width: 1120px; margin: 0 auto; padding: 12px 12px 96px; }
+    .wrap-site { max-width: 1120px; margin: 0 auto; padding: 12px 12px 100px; }
     .oculto { display: none !important; }
 
     .hdr {
@@ -45,7 +47,7 @@
       backdrop-filter: blur(10px);
     }
 
-    .hdr-left, .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hdr-left, .hdr-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .pill {
       background: #1d0c38;
@@ -56,9 +58,13 @@
       font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .dot-on { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 5px; }
+    .dot-on { width: 8px; height: 8px; border-radius: 50%; background: var(--green-ok); display: inline-block; }
 
     .logo-center {
       font-weight: 900;
@@ -83,18 +89,37 @@
       font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
-    .search-input {
-      width: 100%;
-      box-sizing: border-box;
-      margin: 14px 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-purple);
-      background: #140826;
+    .btn-perigo {
+      background: #7f1d1d;
       color: #fff;
+      border: 1px solid #ef4444;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
+
+    .search-input, .campo, textarea.campo {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-purple);
+      background: #0b0416;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .search-input { margin: 14px 0; background: #140826; }
+    .campo { margin-bottom: 10px; }
 
     .banner-hero {
       border-radius: 18px;
@@ -146,33 +171,93 @@
       color: #fff;
     }
 
+    .card-capa {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      object-fit: cover;
+      background: linear-gradient(135deg,#6d28d9,#1e093d);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      text-align: center;
+      padding: 10px;
+    }
+
     .preco-riscado { text-decoration: line-through; color: #9c8bc2; font-size: 0.85rem; margin-right: 6px; }
-    .preco-pix, .valorzao { color: #fff; font-weight: 800; font-size: 1.1rem; }
+    .preco-pix, .valorzao { color: #fff; font-weight: 800; font-size: 1.15rem; }
     .selos-card { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #e2d6ff; }
     .selos-card span { background: rgba(124,42,232,0.28); border-radius: 6px; padding: 3px 6px; }
 
-    /* Fluxo de checkout (aparece só após clicar em comprar/carrinho) */
-    .checkout-box { margin-top: 16px; padding: 16px; border-radius: 18px; background: #140826; border: 1px solid var(--border-purple); color: #fff; }
+    .painel-box { margin-top: 16px; padding: 16px; border-radius: 18px; background: #140826; border: 1px solid var(--border-purple); color: #fff; }
     .fluxo-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .passos-barra { display: flex; gap: 6px; font-size: 11px; color: var(--text-muted); }
+    .passos-barra { display: flex; gap: 6px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; }
     .passo-tag { padding: 4px 8px; border-radius: 999px; background: #1d0c38; border: 1px solid var(--border-purple); }
     .passo-tag.ativo { background: var(--purple); color: #fff; font-weight: 700; }
 
     .checkout-grid { display: grid; gap: 14px; }
     @media (min-width: 900px) { .checkout-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
 
-    .bloco-info, .resumo-pedido { background: var(--bg-card-2); border: 1px solid var(--border-purple); border-radius: 16px; padding: 14px; color: #fff; }
-    .campo { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-purple); background: #0b0416; color: #fff; margin-bottom: 10px; }
-    .upsell-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: #140826; border: 1px solid rgba(155,77,255,0.25); margin-top: 8px; color: #fff; }
+    .bloco-info { background: var(--bg-card-2); border: 1px solid var(--border-purple); border-radius: 16px; padding: 14px; color: #fff; margin-bottom: 12px; }
+    .item-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 12px; background: #140826; border: 1px solid rgba(155,77,255,0.25); margin-top: 8px; color: #fff; }
 
-    dialog { width: min(520px, 94vw); max-height: 90vh; border: 1px solid rgba(155,77,255,0.55); border-radius: 18px; background: #120622; color: #fff; padding: 18px; }
-    dialog::backdrop { background: rgba(0,0,0,0.78); }
-    dialog#detalhe { width: min(920px, 94vw); }
+    /* Overlay modal customizado (100% compatível no Chrome Android) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 2, 12, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #140826;
+      border: 1px solid rgba(155,77,255,0.6);
+      border-radius: 18px;
+      padding: 18px;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
 
     .tabs-auth { display: flex; gap: 8px; margin: 12px 0; }
     .tabs-auth button { flex: 1; }
 
-    .suporte-fab { position: fixed; right: 16px; bottom: 16px; z-index: 25; border: 0; border-radius: 999px; padding: 11px 16px; background: #7c2ae8; color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .cred-box {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #090312;
+      border: 1px dashed #22c55e;
+      color: #bbf7d0;
+      font-family: monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .suporte-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 25;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: #7c2ae8;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
   </style>
 </head>
 <body>
@@ -184,12 +269,14 @@
       </div>
       <div class="logo-center" id="btnInicio">SUPER BLOX</div>
       <div class="hdr-right">
+        <button type="button" class="pill oculto" id="btnAbrirAdm">⚙️ ADM</button>
+        <button type="button" class="pill oculto" id="btnMeusPedidos">📦 Pedidos</button>
         <button type="button" class="pill" id="btnEntrar">Entrar</button>
         <button type="button" class="btn-comprar" id="btnCarrinho">🛒 <span id="qtdCarrinho">0</span></button>
       </div>
     </header>
 
-    <!-- ETAPA 1: VITRINE DA LOJA -->
+    <!-- TELA 1: VITRINE (ABERTA PARA TODOS VEREM OS PRODUTOS) -->
     <main id="telaLoja">
       <input id="campoBusca" class="search-input" type="search" placeholder="Buscar contas, frutas, Robux ou passes...">
 
@@ -197,30 +284,30 @@
         <img src="./banner.jpg" alt="Super Blox — Ofertas e Contas Blox Fruits">
         <div class="banner-legenda">
           <div style="font-weight:900;font-size:1.15rem;">🔥 OFERTAS &amp; CONTAS BLOX FRUITS</div>
-          <div style="color:#d8c8ff;font-size:0.85rem;">Crie sua conta para comprar e liberar o checkout</div>
+          <div style="color:#d8c8ff;font-size:0.85rem;">Veja os pacotes abaixo e crie sua conta para finalizar o pedido</div>
         </div>
       </section>
 
       <section class="discord-box">
         <div>
           <strong>🎉 Comunidade &amp; Suporte no Discord</strong>
-          <div style="color:#c2b4e0;font-size:0.85rem;">Tire dúvidas e acompanhe novidades após o pedido</div>
+          <div style="color:#c2b4e0;font-size:0.85rem;">Entre no servidor oficial da Super Blox para suporte e novidades</div>
         </div>
-        <button type="button" class="btn-comprar" id="btnContaBanner">Criar conta</button>
+        <a class="btn-comprar" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">Entrar no Discord</a>
       </section>
 
       <h2 class="sec-title">🔥 Destaques da Loja</h2>
-      <p class="sec-sub">Escolha um pacote para iniciar seu pedido</p>
+      <p class="sec-sub">Toque em qualquer produto para ver detalhes</p>
       <div id="vitrine" class="grid-produtos"></div>
     </main>
 
-    <!-- ETAPA 2: CHECKOUT (SÓ APARECE APÓS CONTA + PRODUTO) -->
-    <section id="telaCheckout" class="checkout-box oculto">
+    <!-- TELA 2: CHECKOUT (SÓ APARECE APÓS ESCOLHER PRODUTO + TER CONTA) -->
+    <section id="telaCheckout" class="painel-box oculto">
       <div class="fluxo-topo">
-        <button type="button" class="pill" id="btnVoltarLoja">← Continuar comprando</button>
+        <button type="button" class="pill" id="btnVoltarLoja">← Voltar à loja</button>
         <div class="passos-barra">
-          <span class="passo-tag">1. Conta ✓</span>
-          <span class="passo-tag">2. Produto ✓</span>
+          <span class="passo-tag">1. Produto ✓</span>
+          <span class="passo-tag">2. Conta ✓</span>
           <span class="passo-tag ativo">3. Pagamento</span>
         </div>
       </div>
@@ -228,7 +315,7 @@
       <h2 style="margin-top:0;">Finalizar compra</h2>
       <div class="checkout-grid">
         <div>
-          <div class="bloco-info" style="margin-bottom:12px;">
+          <div class="bloco-info">
             <strong>1. Como você quer pagar?</strong>
             <div style="display:flex;gap:8px;margin-top:10px;">
               <button type="button" class="btn-comprar" id="payPix" style="flex:1;">Pix (Ativo)</button>
@@ -237,21 +324,21 @@
           </div>
 
           <div class="bloco-info">
-            <strong>2. Dados da sua conta</strong>
+            <strong>2. Conta vinculada ao pedido</strong>
             <div style="margin-top:10px;">
               <input id="cliNome" class="campo" type="text" placeholder="Seu nome">
               <input id="cliEmail" class="campo" type="email" placeholder="E-mail da conta">
-              <button type="button" class="btn-comprar" id="btnPagar" style="width:100%;">Pagar <span id="totalBotao">R$ 0,00</span></button>
+              <button type="button" class="btn-comprar" id="btnPagar" style="width:100%;">Confirmar e Pagar <span id="totalBotao">R$ 0,00</span></button>
             </div>
           </div>
         </div>
 
-        <div class="resumo-pedido">
+        <div class="bloco-info">
           <strong>Resumo do pedido</strong>
           <div id="itensResumo" style="margin:10px 0;">Carrinho vazio.</div>
 
           <div style="display:flex;gap:8px;margin:10px 0;">
-            <input id="cupomInput" class="campo" type="text" placeholder="Cupom de desconto" style="margin:0;">
+            <input id="cupomInput" class="campo" type="text" placeholder="Cupom (ex: SUPER10)" style="margin:0;">
             <button type="button" class="btn-comprar" id="btnAplicarCupom">Aplicar</button>
           </div>
 
@@ -264,228 +351,192 @@
           <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-top:6px;">
             <span>Total</span><span id="totalTxt">R$ 0,00</span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div style="margin-top:14px;">
-            <strong style="font-size:0.9rem;">Você também pode gostar</strong>
-            <div id="upsells"></div>
+    <!-- TELA 3: MEUS PEDIDOS (ONDE O CLIENTE VÊ AS CREDENCIAIS APÓS COMPRAR) -->
+    <section id="telaPedidos" class="painel-box oculto">
+      <div class="fluxo-topo">
+        <button type="button" class="pill" id="btnVoltarDePedidos">← Voltar à loja</button>
+        <strong>📦 Meus Pedidos &amp; Entregas</strong>
+      </div>
+      <div id="listaPedidos"></div>
+    </section>
+
+    <!-- TELA 4: PAINEL ADM (CRIAR PRODUTOS + CREDENCIAIS SECRETAS) -->
+    <section id="telaAdm" class="painel-box oculto">
+      <div class="fluxo-topo">
+        <button type="button" class="pill" id="btnVoltarDeAdm">← Voltar à loja</button>
+        <strong>⚙️ Painel ADM — Gerenciar Loja</strong>
+      </div>
+
+      <div class="bloco-info">
+        <strong id="tituloFormAdm">+ Cadastrar novo produto</strong>
+        <input type="hidden" id="admProdId">
+        <div style="margin-top:10px;">
+          <input id="admTitulo" class="campo" type="text" placeholder="Título do produto (ex: Conta Level 2800 + Kitsune)">
+          <div style="display:flex;gap:8px;">
+            <input id="admPreco" class="campo" type="number" step="0.01" placeholder="Preço atual (ex: 19.90)">
+            <input id="admPrecoAntigo" class="campo" type="number" step="0.01" placeholder="Preço riscado (opcional)">
+          </div>
+          <input id="admImgUrl" class="campo" type="text" placeholder="Link da imagem (ou escolha da galeria abaixo)">
+          <label class="pill" style="margin-bottom:10px;cursor:pointer;">
+            📷 Escolher imagem do celular
+            <input id="admImgFile" type="file" accept="image/*" style="display:none;">
+          </label>
+          <textarea id="admDesc" class="campo" rows="3" placeholder="Descrição visível para todos os clientes"></textarea>
+          <textarea id="admCredenciais" class="campo" rows="3" placeholder="🔒 Credenciais entregues APÓS a compra (ex: Usuário: xxx | Senha: yyy)"></textarea>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-comprar" id="btnSalvarProduto" style="flex:1;">Salvar produto</button>
+            <button type="button" class="pill oculto" id="btnCancelarEdicao">Cancelar edição</button>
           </div>
         </div>
+      </div>
+
+      <div class="bloco-info">
+        <strong>Produtos cadastrados na loja</strong>
+        <div id="admListaProdutos"></div>
       </div>
     </section>
   </div>
 
-  <!-- MODAL DE DETALHES DO PRODUTO -->
-  <dialog id="detalhe"></dialog>
-
-  <!-- MODAL OBRIGATÓRIO DE CRIAR CONTA / ENTRAR -->
-  <dialog id="modalConta">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:1.05rem;">Acesse sua conta Super Blox</strong>
-      <button type="button" class="pill" id="btnFecharConta">✕</button>
+  <!-- MODAL 1: DETALHE DO PRODUTO (PEDE NOME E E-MAIL E DIRECIONA PARA CRIAR CONTA) -->
+  <div id="modalDetalhe" class="overlay oculto">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <button type="button" class="pill" id="btnFecharDetalhe">← Voltar</button>
+        <span style="font-size:12px;color:#c2b4e0;">Detalhes do pacote</span>
+      </div>
+      <div id="conteudoDetalhe"></div>
     </div>
-    <p id="avisoConta" style="font-size:0.85rem;color:#c2b4e0;margin:8px 0;">
-      Você precisa criar uma conta ou entrar antes de comprar.
-    </p>
+  </div>
 
-    <div class="tabs-auth">
-      <button type="button" class="btn-comprar" id="tabCadastro">Criar conta</button>
-      <button type="button" class="pill" id="tabLogin">Já tenho conta</button>
+  <!-- MODAL 2: CRIAR CONTA / ENTRAR -->
+  <div id="modalConta" class="overlay oculto">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:1.05rem;">Sua conta Super Blox</strong>
+        <button type="button" class="pill" id="btnFecharConta">✕</button>
+      </div>
+      <p id="avisoConta" style="font-size:0.85rem;color:#c2b4e0;margin:8px 0;">
+        Crie sua conta para concluir a compra e receber os dados do produto.
+      </p>
+
+      <div class="tabs-auth">
+        <button type="button" class="btn-comprar" id="tabCadastro">Criar conta</button>
+        <button type="button" class="pill" id="tabLogin">Já tenho conta</button>
+      </div>
+
+      <div id="boxAuth">
+        <input id="authNome" class="campo" type="text" placeholder="Seu nome ou nick">
+        <input id="authEmail" class="campo" type="email" placeholder="Seu e-mail">
+        <input id="authSenha" class="campo" type="password" placeholder="Crie uma senha (mín. 4 caracteres)">
+        <button type="button" class="btn-comprar" id="btnSubmitConta" style="width:100%;">Criar conta e continuar</button>
+      </div>
     </div>
+  </div>
 
-    <form id="formConta">
-      <input id="authNome" class="campo" type="text" placeholder="Seu nome ou nick">
-      <input id="authEmail" class="campo" type="email" placeholder="Seu e-mail" required>
-      <input id="authSenha" class="campo" type="password" placeholder="Crie uma senha (mín. 4 caracteres)" required>
-      <button type="submit" class="btn-comprar" id="btnSubmitConta" style="width:100%;">Criar conta e continuar</button>
-    </form>
-  </dialog>
+  <!-- BOTÃO FLUTUANTE DE SUPORTE COM SEU LINK DO DISCORD -->
+  <a class="suporte-fab" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">💬 Suporte</a>
 
-  <button type="button" class="suporte-fab" id="btnSuporte">💬 Suporte</button>
-
-  <script src="./config.js"></script>
   <script>
+    // Coloque aqui seu e-mail para sempre ter acesso ADM (além da 1ª conta criada no aparelho)
+    const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
+
+    const KEY_PRODUTOS = 'sb_produtos_v2';
+    const KEY_USERS = 'sb_users_v2';
+    const KEY_SESSION = 'sb_session_v2';
+    const KEY_PEDIDOS = 'sb_pedidos_v2';
+
     const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-    const PRODUTOS = [
-      { id: '1', name: 'Conta Level Máx + 1 a 2 Frutas Perm', price: 9.90, promo_price: 19.90, description: 'Conta com nível avançado e frutas permanentes conforme disponibilidade.', features: { Entrega: 'Conforme confirmação do pedido', Acesso: 'Alteração de senha recomendada' } },
-      { id: '2', name: 'Conta 1 a 3 Frutas Míticas', price: 12.90, promo_price: 24.90, description: 'Pacote focado em frutas míticas no inventário.', features: { Plataforma: 'Roblox', Suporte: 'Ticket / Atendimento' } },
-      { id: '3', name: 'Caixa de Robux (Exemplo)', price: 29.90, promo_price: 49.90, description: 'Item promocional configurável no painel.', features: { Formato: 'Pix / Cartão', Status: 'Ativo' } }
+    const PRODUTOS_INICIAIS = [
+      {
+        id: '1',
+        name: 'Conta Level Máx + 1 a 2 Frutas Perm',
+        price: 9.90,
+        promo_price: 19.90,
+        image: '',
+        description: 'Conta com nível máximo e 1 a 2 frutas permanentes no inventário.',
+        credentials: 'Usuário: ExemploBlox01 | Senha: TrocarSenha123 (Edite no Painel ADM)'
+      },
+      {
+        id: '2',
+        name: 'Conta 1 a 3 Frutas Míticas',
+        price: 12.90,
+        promo_price: 24.90,
+        image: '',
+        description: 'Conta focada em frutas míticas garantidas.',
+        credentials: 'Usuário: ExemploMitica02 | Senha: TrocarSenha456 (Edite no Painel ADM)'
+      }
     ];
-
-    const USER_KEY = 'superblox_user_v1';
-    const USERS_DB_KEY = 'superblox_users_db_v1';
 
     let carrinho = [];
     let metodoPgto = 'Pix';
     let descontoPct = 0;
     let modoAuth = 'cadastro';
-    let acaoAposLogin = null;
+    let produtoPendenteCompra = null;
 
-    function getUsuarioLogado() {
-      try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); }
-      catch { return null; }
+    const lerJson = (k, fallback) => {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    const salvarJson = (k, val) => localStorage.setItem(k, JSON.stringify(val));
+
+    function getProdutos() {
+      const lista = lerJson(KEY_PRODUTOS, null);
+      if (!lista || !Array.isArray(lista) || !lista.length) {
+        salvarJson(KEY_PRODUTOS, PRODUTOS_INICIAIS);
+        return PRODUTOS_INICIAIS;
+      }
+      return lista;
     }
 
-    function setUsuarioLogado(user) {
-      if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
-      else localStorage.removeItem(USER_KEY);
-      atualizarEstadoConta();
+    function getSessao() {
+      return lerJson(KEY_SESSION, null);
     }
 
-    function atualizarEstadoConta() {
-      const u = getUsuarioLogado();
-      const btnEntrar = document.querySelector('#btnEntrar');
-      const btnBanner = document.querySelector('#btnContaBanner');
+    function isAdmin(user) {
+      if (!user) return false;
+      return Boolean(user.isAdmin) || ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+    }
+
+    function atualizarTopo() {
+      const u = getSessao();
+      const btnEntrar = document.getElementById('btnEntrar');
+      const btnAdm = document.getElementById('btnAbrirAdm');
+      const btnPed = document.getElementById('btnMeusPedidos');
+
       if (u) {
         btnEntrar.textContent = `👤 ${u.nome.split(' ')[0]} (Sair)`;
-        if (btnBanner) btnBanner.textContent = 'Conta conectada ✓';
-        document.querySelector('#cliNome').value = u.nome || '';
-        document.querySelector('#cliEmail').value = u.email || '';
+        btnPed.classList.remove('oculto');
+        btnAdm.classList.toggle('oculto', !isAdmin(u));
+        document.getElementById('cliNome').value = u.nome || '';
+        document.getElementById('cliEmail').value = u.email || '';
       } else {
         btnEntrar.textContent = 'Entrar';
-        if (btnBanner) btnBanner.textContent = 'Criar conta';
+        btnAdm.classList.add('oculto');
+        btnPed.classList.add('oculto');
       }
     }
 
-    function exigirConta(callbackQuandoLogado, mensagem) {
-      const u = getUsuarioLogado();
-      if (u) {
-        if (typeof callbackQuandoLogado === 'function') callbackQuandoLogado(u);
-        return;
-      }
-      acaoAposLogin = callbackQuandoLogado || null;
-      document.querySelector('#avisoConta').textContent =
-        mensagem || 'Crie sua conta gratuita para liberar a compra e o checkout.';
-      alternarModoAuth('cadastro');
-      const m = document.querySelector('#modalConta');
-      if (typeof m.showModal === 'function') m.showModal();
-      else m.setAttribute('open', '');
+    function mostrarSecao(nome) {
+      ['telaLoja', 'telaCheckout', 'telaPedidos', 'telaAdm'].forEach((id) => {
+        document.getElementById(id).classList.add('oculto');
+      });
+      document.getElementById(nome).classList.remove('oculto');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function alternarModoAuth(modo) {
-      modoAuth = modo;
-      const isCad = modo === 'cadastro';
-      document.querySelector('#tabCadastro').className = isCad ? 'btn-comprar' : 'pill';
-      document.querySelector('#tabLogin').className = !isCad ? 'btn-comprar' : 'pill';
-      document.querySelector('#authNome').classList.toggle('oculto', !isCad);
-      document.querySelector('#btnSubmitConta').textContent = isCad
-        ? 'Criar conta e continuar'
-        : 'Entrar e continuar';
-    }
-
-    function mostrarTela(qual) {
-      const loja = document.querySelector('#telaLoja');
-      const chk = document.querySelector('#telaCheckout');
-      if (qual === 'checkout') {
-        loja.classList.add('oculto');
-        chk.classList.remove('oculto');
-        renderCheckout();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        chk.classList.add('oculto');
-        loja.classList.remove('oculto');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function addCarrinho(id) {
-      const prod = PRODUTOS.find((x) => x.id === String(id));
-      if (!prod) return;
-      const existente = carrinho.find((i) => i.id === prod.id);
-      if (existente) existente.qtd += 1;
-      else carrinho.push({ ...prod, qtd: 1 });
-      renderCheckout();
-    }
-
-    function alterarQtd(id, delta) {
-      const item = carrinho.find((i) => i.id === String(id));
-      if (!item) return;
-      item.qtd += delta;
-      if (item.qtd <= 0) carrinho = carrinho.filter((i) => i.id !== String(id));
-      renderCheckout();
-    }
-
-    function iniciarCompraProduto(id) {
-      const prod = PRODUTOS.find((x) => x.id === String(id));
-      if (!prod) return;
-      exigirConta(() => {
-        abrir(prod);
-      }, 'Crie uma conta ou entre para ver detalhes e comprar este item.');
-    }
-
-    function abrir(p) {
-      const d = document.querySelector('#detalhe');
-      if (!d) return;
-      d.innerHTML = `
-        <div class="pg">
-          <button type="button" class="pill" onclick="document.querySelector('#detalhe').close()">← Voltar</button>
-          <div class="bloco" style="margin-top:10px;">
-            <h2>${p.name}</h2>
-            <div class="valorzao">${brl(p.price)}</div>
-            <p>${p.description || ''}</p>
-            <button type="button" class="btn-comprar" id="btnAddModal" style="width:100%;margin-top:8px;">Continuar para pagamento</button>
-          </div>
-        </div>
-      `;
-      d.querySelector('#btnAddModal').onclick = () => {
-        exigirConta(() => {
-          addCarrinho(p.id);
-          d.close();
-          mostrarTela('checkout');
-        }, 'Crie sua conta para avançar ao pagamento.');
-      };
-      if (typeof d.showModal === 'function') d.showModal();
-      else d.setAttribute('open', '');
-    }
-
-    function renderVitrine(filtro = '') {
-      const el = document.querySelector('#vitrine');
-      const termo = filtro.trim().toLowerCase();
-      const lista = PRODUTOS.filter((p) => !termo || p.name.toLowerCase().includes(termo));
-      el.innerHTML = lista.map((p) => `
-        <article class="card-produto">
-          <div style="aspect-ratio:1/1;border-radius:12px;background:linear-gradient(135deg,#6d28d9,#1e093d);display:grid;place-items:center;font-weight:900;text-align:center;padding:10px;">
-            ${p.name}
-          </div>
-          <div style="font-size:0.86rem;font-weight:700;">${p.name}</div>
-          <div>
-            ${p.promo_price ? `<span class="preco-riscado">${brl(p.promo_price)}</span>` : ''}
-            <span class="preco-pix">${brl(p.price)}</span>
-          </div>
-          <div class="selos-card"><span>Conta obrigatória</span><span>Pix</span></div>
-          <button type="button" class="btn-comprar" onclick="iniciarCompraProduto('${p.id}')">Comprar agora</button>
-        </article>
-      `).join('');
-    }
-
-    function renderCheckout() {
-      const qtdTotal = carrinho.reduce((acc, i) => acc + i.qtd, 0);
-      document.querySelector('#qtdCarrinho').textContent = String(qtdTotal);
-
-      const resumo = document.querySelector('#itensResumo');
-      if (!carrinho.length) {
-        resumo.innerHTML = 'Carrinho vazio. Volte para escolher um produto.';
-      } else {
-        resumo.innerHTML = carrinho.map((i) => `
-          <div class="upsell-item">
-            <div>
-              <div style="font-size:0.85rem;font-weight:700;">${i.name}</div>
-              <div style="font-size:0.8rem;color:#c2b4e0;">${brl(i.price * i.qtd)}</div>
-            </div>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <button type="button" class="pill" onclick="alterarQtd('${i.id}',-1)">-</button>
-              <span>${i.qtd}</span>
-              <button type="button" class="pill" onclick="alterarQtd('${i.id}',1)">+</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      const subtotal = carrinho.reduce((acc, i) => acc + i.price * i.qtd, 0);
-      const desconto = subtotal * descontoPct;
-      const total = Math.max(0, subtotal - desconto);
-
-      document.querySelector('#subtotalTxt').textContent = brl(subtotal);
-      document.querySelector('#descontoTxt').textContent = brl(desconto);
-      document.querySelector('#totalTxt').textContent = brl(total);
-      document.querySelector('#total
+    function abrirModalConta(modo = 'cadastro', preNome = '', preEmail = '', msg = '') {
+      alternarModoAuth(modo);
+      if (preNome) document.getElementById('authNome').value = preNome;
+      if (preEmail) document.getElementById('authEmail').value = preEmail;
+      document.getElementById('authSenha').value = '';
+      document.getElementById('avisoConta').textContent =
+        msg || 'Crie sua conta gratuita para concluir a compra do produto 
