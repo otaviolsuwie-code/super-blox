@@ -42,7 +42,7 @@ function arrumar() {
     if (!['Em destaque', 'Recém-adicionados'].includes(h.textContent.trim())) return;
     const lista = h.nextElementSibling;
     if (!lista || !lista.querySelector('.card')) return;
-    h.style.display = lista.style.display = poucos ? 'none' : '';
+  [h, lista].forEach(e => poucos ? e.style.setProperty('display', 'none', 'important') : e.style.removeProperty('display'));  
   });
 }
 new MutationObserver(arrumar).observe(document.body, { childList: true, subtree: true });
