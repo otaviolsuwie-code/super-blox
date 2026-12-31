@@ -283,7 +283,8 @@
       <div class="hdr-right">
         <button type="button" class="pill oculto" data-acao="adm" id="btnAbrirAdm">⚙️ ADM</button>
         <button type="button" class="pill oculto" data-acao="pedidos" id="btnMeusPedidos">📦 Pedidos</button>
-        <button type="button" class="pill" data-acao="conta" id="btnEntrar">Entrar</button>
+        <button type="button" class="pill" data-acao="abrir-cadastro" id="btnCadastrarTopo">Cadastrar</button>
+        <button type="button" class="pill" data-acao="abrir-login" id="btnEntrar">Entrar</button>
         <button type="button" class="btn-comprar" data-acao="carrinho" id="btnCarrinho">🛒 <span id="qtdCarrinho">0</span></button>
       </div>
     </header>
@@ -422,23 +423,23 @@
   <div id="modalConta" class="overlay oculto">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:1.05rem;">Sua conta Super Blox</strong>
+        <strong id="tituloModalConta" style="font-size:1.05rem;">Cadastrar na Super Blox</strong>
         <button type="button" class="pill" data-acao="fechar-conta">✕</button>
       </div>
       <p id="avisoConta" style="font-size:0.85rem;color:#c2b4e0;margin:8px 0;">
-        Crie sua conta para concluir a compra e receber os dados do produto.
+        Crie sua conta ou mude para "Já tenho conta" para fazer login.
       </p>
 
       <div class="tabs-auth">
-        <button type="button" class="btn-comprar" data-acao="tab-cadastro" id="tabCadastro">Criar conta</button>
+        <button type="button" class="btn-comprar" data-acao="tab-cadastro" id="tabCadastro">Cadastrar</button>
         <button type="button" class="pill" data-acao="tab-login" id="tabLogin">Já tenho conta</button>
       </div>
 
       <div id="boxAuth">
         <input id="authNome" class="campo" type="text" placeholder="Seu nome ou nick">
         <input id="authEmail" class="campo" type="email" placeholder="Seu e-mail">
-        <input id="authSenha" class="campo" type="password" placeholder="Crie uma senha (mín. 4 caracteres)">
-        <button type="button" class="btn-comprar" data-acao="submit-conta" id="btnSubmitConta" style="width:100%;">Criar conta e continuar</button>
+        <input id="authSenha" class="campo" type="password" placeholder="Senha (mín. 4 caracteres)">
+        <button type="button" class="btn-comprar" data-acao="submit-conta" id="btnSubmitConta" style="width:100%;">Cadastrar e continuar</button>
       </div>
     </div>
   </div>
@@ -527,25 +528,22 @@
 
     function atualizarTopo() {
       const u = getSessao();
+      const btnCad = document.getElementById('btnCadastrarTopo');
       const btnEntrar = document.getElementById('btnEntrar');
       const btnAdm = document.getElementById('btnAbrirAdm');
       const btnPed = document.getElementById('btnMeusPedidos');
 
       if (u) {
+        btnCad.classList.add('oculto');
         btnEntrar.textContent = `👤 ${(u.nome || u.email).split(' ')[0]} (Sair)`;
         btnPed.classList.remove('oculto');
         btnAdm.classList.toggle('oculto', !isAdmin(u));
         document.getElementById('cliNome').value = u.nome || '';
         document.getElementById('cliEmail').value = u.email || '';
       } else {
+        btnCad.classList.remove('oculto');
         btnEntrar.textContent = 'Entrar';
         btnAdm.classList.add('oculto');
         btnPed.classList.add('oculto');
       }
-    }
-
-    function alternarModoAuth(modo) {
-      modoAuth = modo;
-      const isCad = modo === 'cadastro';
-      document.getElementById('tabCadastro').className = isCad ? 'btn-comprar' : 'pill';
-      document.getElementById('tabLogin').className = !isCad ? 'btn-comprar'
+  
