@@ -611,6 +611,37 @@
       { id: 'p8', category: 'ESPADAS', name: 'Godhuman Level Máx 2800 + Soul Guitar', price: 9.90, oldPrice: 19.90, image: '', description: 'LVL 2800 + GHM + SG + frutas e itens.', credentials: 'User: Sword01 | Pass: Trocar123' },
       { id: 'p9', category: 'ROBUX', name: 'Caixa de 10 Mil Robux', price: 29.90, oldPrice: 59.90, image: '', description: 'Caixa de Robux configurável no painel ADM.', credentials: 'Resgate: SB-10K-PIX' },
       { id: 'p10', category: 'PROMO', name: '15 Frutas Aleatórias ou Mais', price: 7.90, oldPrice: 14.90, image: '', description: 'LVL MAX + 12 a 15 frutas aleatórias.', credentials: 'User: Promo15 | Pass: Trocar123' }
+      let linhasDraft = [''];
+const qtdEstoque = (p) =>
+  Array.isArray(p.stockLines) ? p.stockLines.filter((x) => String(x || '').trim()).length : 0;
+
+function renderLinhasDraft() {
+  const el = document.getElementById('admLinhasEstoque');
+  if (!el) return;
+  if (!linhasDraft.length) linhasDraft = [''];
+  el.innerHTML = linhasDraft.map((val, idx) => `
+    <div class="stk-linha">
+      <span style="font-size:11px;opacity:.75;width:24px;">#${idx + 1}</span>
+      <input class="campo stk-input" type="text" placeholder="Ex: User: Conta01 | Pass: 1234" value="${String(val).replace(/"/g, '&quot;')}">
+      <button type="button" class="btn-perigo" data-acao="rem-linha-stk" data-idx="${idx}">✕</button>
+    </div>
+  `).join('');
+}
+
+function syncLinhasDraftFromDOM() {
+  linhasDraft = Array.from(document.querySelectorAll('.stk-input')).map((inp) => inp.value);
+}
+
+function baixarEstoquePorCompra(produtos, itensPagos) {
+  return itensPagos.map((it) => {
+    const p = produtos.find((x) => String(x.id) === String(it.id));
+    const linhas = Array.isArray(p?.stockLines) ? [...p.stockLines] : [];
+    const entregues = linhas.splice(0, it.qtd || 1);
+    if (p) p.stockLines = linhas;
+    return { produtoId: it.id, entregues };
+  });
+}
+
     ];
 
     const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
