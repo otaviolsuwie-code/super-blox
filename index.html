@@ -237,8 +237,24 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
 
-    .tabs-auth { display: flex; gap: 8px; margin: 12px 0; }
-    .tabs-auth button { flex: 1; }
+    .msg-auth {
+      font-size: 12px;
+      color: #fca5a5;
+      margin: 0 0 10px;
+      min-height: 16px;
+    }
+
+    .link-alternar {
+      background: none;
+      border: 0;
+      color: #c4b5fd;
+      text-decoration: underline;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 8px 0 0;
+      width: 100%;
+      text-align: center;
+    }
 
     .cred-box {
       margin-top: 8px;
@@ -283,8 +299,7 @@
       <div class="hdr-right">
         <button type="button" class="pill oculto" data-acao="adm" id="btnAbrirAdm">⚙️ ADM</button>
         <button type="button" class="pill oculto" data-acao="pedidos" id="btnMeusPedidos">📦 Pedidos</button>
-        <button type="button" class="pill" data-acao="abrir-cadastro" id="btnCadastrarTopo">Cadastrar</button>
-        <button type="button" class="pill" data-acao="abrir-login" id="btnEntrar">Entrar</button>
+        <button type="button" class="pill" data-acao="conta" id="btnCadastrar">Cadastrar</button>
         <button type="button" class="btn-comprar" data-acao="carrinho" id="btnCarrinho">🛒 <span id="qtdCarrinho">0</span></button>
       </div>
     </header>
@@ -420,26 +435,24 @@
     </div>
   </div>
 
+  <!-- MODAL ÚNICO: CADASTRAR (COM LOGIN DENTRO) -->
   <div id="modalConta" class="overlay oculto">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="tituloModalConta" style="font-size:1.05rem;">Cadastrar na Super Blox</strong>
+        <strong id="tituloModalConta" style="font-size:1.05rem;">Criar conta na Super Blox</strong>
         <button type="button" class="pill" data-acao="fechar-conta">✕</button>
       </div>
       <p id="avisoConta" style="font-size:0.85rem;color:#c2b4e0;margin:8px 0;">
-        Crie sua conta ou mude para "Já tenho conta" para fazer login.
+        Preencha seus dados para criar sua conta e comprar.
       </p>
-
-      <div class="tabs-auth">
-        <button type="button" class="btn-comprar" data-acao="tab-cadastro" id="tabCadastro">Cadastrar</button>
-        <button type="button" class="pill" data-acao="tab-login" id="tabLogin">Já tenho conta</button>
-      </div>
 
       <div id="boxAuth">
         <input id="authNome" class="campo" type="text" placeholder="Seu nome ou nick">
-        <input id="authEmail" class="campo" type="email" placeholder="Seu e-mail">
+        <input id="authEmail" class="campo" type="text" inputmode="email" placeholder="Seu e-mail">
         <input id="authSenha" class="campo" type="password" placeholder="Senha (mín. 4 caracteres)">
-        <button type="button" class="btn-comprar" data-acao="submit-conta" id="btnSubmitConta" style="width:100%;">Cadastrar e continuar</button>
+        <div id="msgAuth" class="msg-auth"></div>
+        <button type="button" class="btn-comprar" data-acao="submit-conta" id="btnSubmitConta" style="width:100%;">Criar conta</button>
+        <button type="button" class="link-alternar" data-acao="alternar-auth" id="btnAlternarAuth">Já tem conta? Fazer login</button>
       </div>
     </div>
   </div>
@@ -456,10 +469,10 @@
     });
 
     const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
-    const KEY_PRODUTOS = 'sb_produtos_v3';
-    const KEY_USERS = 'sb_users_v3';
-    const KEY_SESSION = 'sb_session_v3';
-    const KEY_PEDIDOS = 'sb_pedidos_v3';
+    const KEY_PRODUTOS = 'sb_produtos_v4';
+    const KEY_USERS = 'sb_users_v4';
+    const KEY_SESSION = 'sb_session_v4';
+    const KEY_PEDIDOS = 'sb_pedidos_v4';
 
     const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -528,22 +541,21 @@
 
     function atualizarTopo() {
       const u = getSessao();
-      const btnCad = document.getElementById('btnCadastrarTopo');
-      const btnEntrar = document.getElementById('btnEntrar');
+      const btnCad = document.getElementById('btnCadastrar');
       const btnAdm = document.getElementById('btnAbrirAdm');
       const btnPed = document.getElementById('btnMeusPedidos');
 
       if (u) {
-        btnCad.classList.add('oculto');
-        btnEntrar.textContent = `👤 ${(u.nome || u.email).split(' ')[0]} (Sair)`;
+        btnCad.textContent = `👤 ${(u.nome || u.email).split(' ')[0]} (Sair)`;
         btnPed.classList.remove('oculto');
         btnAdm.classList.toggle('oculto', !isAdmin(u));
         document.getElementById('cliNome').value = u.nome || '';
         document.getElementById('cliEmail').value = u.email || '';
       } else {
-        btnCad.classList.remove('oculto');
-        btnEntrar.textContent = 'Entrar';
+        btnCad.textContent = 'Cadastrar';
         btnAdm.classList.add('oculto');
         btnPed.classList.add('oculto');
       }
-  
+    }
+
+    function setModoA
