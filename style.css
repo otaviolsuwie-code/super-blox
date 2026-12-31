@@ -65,3 +65,19 @@ form h2{margin:0}
 #detalhe li{background:var(--field);border:2px solid var(--line);border-radius:14px;padding:12px;font-weight:900}
 .chat:has(input)::before{content:"✅ Pedido criado  ➜  🔵 Pagamento  ➜  ⚪ Entrega";display:block;white-space:pre-wrap;text-align:center;font-size:.8rem;margin-bottom:14px}
 .chat textarea+button{background:#2f7cf6;color:#fff;box-shadow:none;animation:none}
+.stk-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.stk-linha input {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 0;
+}
+@media (max-width: 600px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .painel, .box-escuro, .grid { max-width: 100%; }
+}
