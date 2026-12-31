@@ -1018,8 +1018,21 @@ function baixarEstoquePorCompra(produtos, itensPagos) {
         pedidoPendentePix = {
           email: u.email,
           itens: carrinho.map((it) => ({
+                 if (acao === 'add-linha-stk') {
+        syncLinhasDraftFromDOM();
+        linhasDraft.push('');
+        renderLinhasDraft();
+        return;
+      }
+      if (acao === 'rem-linha-stk') {
+        syncLinhasDraftFromDOM();
+        linhasDraft.splice(Number(el.getAttribute('data-idx')), 1);
+        renderLinhasDraft();
+        return;
+        }
+        
             produtoNome: it.name,
-            total: Math.max(0, it.price * it.qtd * (1 - desconto)),
+           total: Math.max(0, it.price * it.qtd * (1 - desconto)),
             credentials: it.credentials || ''
           }))
         };
