@@ -1,40 +1,48 @@
-// Visual SUPER BLOX (carregar depois do app.js e do cart.js)
+// Visual SUPER BLOX
 (() => {
 const css = document.createElement('style');
 css.textContent = `
-.grade{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:700px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.grade .card,#detalhe .grade button.card{position:relative!important;min-width:0;width:auto;overflow:hidden;border-radius:14px;box-shadow:none}
+.grade{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
+.grade .card,#detalhe .grade button.card{flex:0 0 72%;max-width:280px;scroll-snap-align:start;position:relative!important;overflow:hidden;border-radius:18px}
 .grade .card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-.grade .card button{width:100%;padding:10px 4px;font-size:.9rem}
-.selos{position:absolute;top:8px;left:8px;pointer-events:none}
-.selo{background:#e11d48;color:#fff;font-size:.72rem;font-weight:900;padding:3px 8px;border-radius:8px}
-#detalhe img{max-width:100%}
+.grade .card button{width:100%;padding:12px 6px;font-size:1rem;border-radius:12px}
+.card .valor{font-size:1.6rem;font-weight:900;color:#ffca28}
+.card .antigo{display:block;margin:4px 10px 0;opacity:.6;font-size:.9rem;text-align:left}
+#detalhe button.fixo{position:sticky!important;bottom:0;order:2;z-index:5;width:100%;flex-shrink:0;margin-top:12px}
 `;
 document.head.append(css);
 
-const novo = (tag, classe, texto) => {
-  const e = document.createElement(tag);
-  if (classe) e.className = classe;
-  if (texto) e.textContent = texto;
-  return e;
-};
-
-// Selo de última unidade (o desconto já é feito no index.html)
 try {
   const base = card;
   card = p => {
     const c = base(p);
-    if (p.stock === 1) {
-      const selos = novo('div', 'selos');
-      selos.append(novo('div', 'selo', 'Última unidade'));
-      c.append(selos);
+    const itens = [...c.querySelectorAll('*')].filter(e => !e.children.length);
+    const preco = itens.find(e => e.textContent.trim().startsWith('R$'));
+    if (preco) {
+      preco.classList.add('valor');
+      if (p.promo_price && !c.textContent.includes(brl(p.price))) {
+        const antigo = document.createElement('s');
+        antigo.className = 'antigo';
+        antigo.textContent = brl(p.price);
+        preco.before(antigo);
+      }
     }
+    const botao = itens.find(e => e.textContent.trim() === 'Ver detalhes');
+    if (botao) botao.textContent = 'Comprar agora ›';
     return c;
   };
-} catch (e) { console.warn('Selo não aplicado:', e); }
+} catch (e) { console.warn(e); }
 
-// Com poucos produtos, evita mostrar o mesmo item em três seções
+try {
+  const abrirAntes = abrir;
+  abrir = p => {
+    abrirAntes(p);
+    const comprar = [...document.querySelectorAll('#detalhe button')]
+      .find(b => /^comprar agora/i.test(b.textContent.trim()) && !b.closest('.card'));
+    if (comprar) comprar.classList.add('fixo');
+  };
+} catch (e) { console.warn(e); }
+
 function arrumar() {
   let poucos = false;
   try { poucos = produtos.length <= 4; } catch {}
@@ -42,7 +50,9 @@ function arrumar() {
     if (!['Em destaque', 'Recém-adicionados'].includes(h.textContent.trim())) return;
     const lista = h.nextElementSibling;
     if (!lista || !lista.querySelector('.card')) return;
-  [h, lista].forEach(e => poucos ? e.style.setProperty('display', 'none', 'important') : e.style.removeProperty('display'));  
+    [h, lista].forEach(e => poucos
+      ? e.style.setProperty('display', 'none', 'important')
+      : e.style.removeProperty('display'));
   });
 }
 new MutationObserver(arrumar).observe(document.body, { childList: true, subtree: true });
