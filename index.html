@@ -435,7 +435,6 @@
     </div>
   </div>
 
-  <!-- MODAL ÚNICO: CADASTRAR (COM LOGIN DENTRO) -->
   <div id="modalConta" class="overlay oculto">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -446,14 +445,14 @@
         Preencha seus dados para criar sua conta e comprar.
       </p>
 
-      <div id="boxAuth">
+      <form id="formAuth" novalidate>
         <input id="authNome" class="campo" type="text" placeholder="Seu nome ou nick">
         <input id="authEmail" class="campo" type="text" inputmode="email" placeholder="Seu e-mail">
         <input id="authSenha" class="campo" type="password" placeholder="Senha (mín. 4 caracteres)">
         <div id="msgAuth" class="msg-auth"></div>
-        <button type="button" class="btn-comprar" data-acao="submit-conta" id="btnSubmitConta" style="width:100%;">Criar conta</button>
+        <button type="submit" class="btn-comprar" id="btnSubmitConta" style="width:100%;">Criar conta</button>
         <button type="button" class="link-alternar" data-acao="alternar-auth" id="btnAlternarAuth">Já tem conta? Fazer login</button>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -469,10 +468,10 @@
     });
 
     const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
-    const KEY_PRODUTOS = 'sb_produtos_v4';
-    const KEY_USERS = 'sb_users_v4';
-    const KEY_SESSION = 'sb_session_v4';
-    const KEY_PEDIDOS = 'sb_pedidos_v4';
+    const KEY_PRODUTOS = 'sb_produtos_v5';
+    const KEY_USERS = 'sb_users_v5';
+    const KEY_SESSION = 'sb_session_v5';
+    const KEY_PEDIDOS = 'sb_pedidos_v5';
 
     const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -558,4 +557,6 @@
       }
     }
 
-    function setModoA
+    function setModoAuth(modo) {
+      modoAuth = modo;
+      const isCad = modo === 
