@@ -1,4 +1,4 @@
 window.CONFIG = {
   url: "https://rebmcoutzigfskelszwb.supabase.co",
-  anonKey: "sb_publishable_87-Jae9pLd6U9D58N93Xng_pkAh_0nx"
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJlYm1jb3VmemlnZnNrZWxzendiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjE1MDYsImV4cCI6MjExMzkzNzUwNn0.qCZY68H3GNcU7-MnNlYSKIxKgng5ak34mNgCKZnQ87o"
 };
