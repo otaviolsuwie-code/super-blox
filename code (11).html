@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUPER BLOX — Loja Oficial</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181f;
+      --border: #272732;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --accent: #22c55e;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .oculto { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px 100px; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      font-weight: 900; font-size: 1.05rem; letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      display: grid; place-items: center; font-weight: 950; font-size: 13px; color: #fff;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: #3f3f4e; background: var(--surface-2); }
+    .btn-primary {
+      background: var(--primary); border: 1px solid rgba(255,255,255,0.12); color: #fff;
+      border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger {
+      background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5;
+      border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .hero {
+      margin: 18px 0 22px; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(135deg, #18102b 0%, #121216 65%);
+      border: 1px solid var(--border);
+    }
+    .hero img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
+    .hero-body {
+      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: #86efac;
+      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .input, select.input, textarea.input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 11px; padding: 11px 13px;
+      font-size: 13.5px; font-family: inherit; outline: none;
+    }
+    .input:focus { border-color: var(--primary); }
+
+    .cats-nav {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .cats-nav::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .cat-chip.ativo { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .sec-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .sec-title { margin: 0; font-size: 1.05rem; font-weight: 850; letter-spacing: -0.01em; }
+    .sec-tag { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, border-color .15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #3f3f52; }
+    .card-thumb {
+      position: relative; width: 100%; aspect-ratio: 16 / 11;
+      background: linear-gradient(135deg, #1e1b2e, #13131a); cursor: pointer; overflow: hidden;
+    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .auto-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(9, 9, 11, 0.85); border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-weight: 800; font-size: 13.5px; line-height: 1.3; }
+    .card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { margin-top: auto; padding-top: 8px; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+    .price { font-size: 1.08rem; font-weight: 900; color: #fff; }
+    .stock { font-size: 11px; font-weight: 700; color: #86efac; }
+    .stock.zero { color: #fca5a5; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-top: 18px;
+    }
+    .box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pix-box {
+      text-align: center; background: #0d0d11; border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 16px; padding: 18px; margin-top: 14px;
+    }
+    .pix-qr {
+      width: 210px; height: 210px; background: #fff; padding: 10px;
+      border-radius: 14px; margin: 12px auto; display: block;
+    }
+    .pix-code {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px; font-size: 11.5px;
+      font-family: monospace; resize: none; margin-top: 8px;
+    }
+    .cred-box {
+      margin-top: 8px; padding: 10px; border-radius: 10px;
+      background: #09090b; border: 1px dashed var(--accent);
+      color: #bbf7d0; font-family: monospace; font-size: 12px; white-space: pre-wrap;
+    }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: min(420px, 100%); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 11px; border: 1px solid var(--border); margin: 12px 0;
+    }
+    .tab {
+      border: 0; border-radius: 8px; padding: 8px; font-weight: 800; font-size: 12.5px;
+      cursor: pointer; background: transparent; color: var(--muted);
+    }
+    .tab.ativo { background: var(--primary); color: #fff; }
+    .err-txt { color: #fca5a5; font-size: 12px; min-height: 16px; margin-bottom: 8px; word-break: break-word; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1300;
+      background: #1f1f29; border: 1px solid var(--primary); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .fab-dc {
+      position: fixed; right: 16px; bottom: 16px; z-index: 70;
+      background: #5865f2; color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" data-acao="inicio">
+        <div class="brand-badge">SB</div>
+        <span>SUPER BLOX</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost oculto" id="btnAdm" data-acao="adm">⚙️ ADM</button>
+        <button type="button" class="btn-ghost" data-acao="pedidos">📦 Pedidos</button>
+        <button type="button" class="btn-ghost" id="btnConta" data-acao="conta">Entrar</button>
+        <button type="button" class="btn-primary" data-acao="ir-checkout">🛒 <span id="qtdTopo">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main id="telaLoja">
+      <section class="hero">
+        <img src="./banner.jpg" alt="Super Blox" onerror="this.style.display='none'">
+        <div class="hero-body">
+          <div>
+            <div class="status-pill"><span class="status-dot"></span><span id="statusDb">Entrega automática 24/7 via PIX</span></div>
+            <h1 style="margin:0;font-size:1.25rem;font-weight:900;">Contas & Frutas Blox Fruits</h1>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">Receba o login e senha na tela logo após confirmar o PIX.</p>
+          </div>
+          <a class="btn-ghost" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">Discord Oficial →</a>
+        </div>
+      </section>
+
+      <div class="search-bar">
+        <input id="campoBusca" class="input" type="search" placeholder="🔍 Buscar conta, God Human, Leopard, V4, Robux...">
+      </div>
+
+      <div class="cats-nav" id="catsNav"></div>
+      <div id="secoesVitrine"></div>
+    </main>
+
+    <section id="telaProduto" class="panel oculto">
+      <button type="button" class="btn-ghost" data-acao="inicio" style="margin-bottom:14px;">← Voltar à loja</button>
+      <div id="conteudoProduto"></div>
+    </section>
+
+    <section id="telaCheckout" class="panel oculto">
+      <button type="button" class="btn-ghost" data-acao="inicio" style="margin-bottom:14px;">← Continuar comprando</button>
+      <h2 style="margin:0 0 12px;font-size:1.15rem;">Finalizar Compra via PIX</h2>
+
+      <div class="box">
+        <div style="font-weight:800;margin-bottom:8px;">Resumo do pedido</div>
+        <div id="chkItens"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <input id="chkCupom" class="input" type="text" placeholder="Cupom de desconto (ex: SUPER10)">
+          <button type="button" class="btn-ghost" data-acao="aplicar-cupom">Aplicar</button>
+        </div>
+        <div class="row-between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:1.1rem;font-weight:900;">
+          <span>Total a pagar</span>
+          <span id="chkTotal" style="color:#86efac;">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div class="box" id="boxDadosPix">
+        <div style="font-weight:800;margin-bottom:10px;">Dados para gerar o QR Code PIX</div>
+        <input id="pixEmail" class="input" type="email" placeholder="Seu e-mail (para receber o comprovante)" style="margin-bottom:10px;">
+        <input id="pixCpf" class="input" type="text" inputmode="numeric" maxlength="14" placeholder="Seu CPF (somente números - 11 dígitos)">
+        <div id="pixErro" class="err-txt" style="margin-top:6px;"></div>
+        <button type="button" class="btn-primary" id="btnGerarPix" data-acao="gerar-pix" style="width:100%;padding:13px;margin-top:8px;font-size:14px;">
+          💠 Gerar QR Code PIX agora
+        </button>
+      </div>
+
+      <div id="areaQrCode" class="pix-box oculto">
+        <div style="font-weight:900;font-size:1.05rem;color:#c4b5fd;">Escaneie o QR Code no app do seu banco</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Assim que o pagamento cair, sua conta aparece automaticamente em <strong>Pedidos</strong>.</div>
+        <img id="imgQrCode" class="pix-qr" alt="QR Code PIX">
+        <div style="font-size:12px;font-weight:700;text-align:left;margin-top:10px;">PIX Copia e Cola:</div>
+        <textarea id="txtCopiaCola" class="pix-code" rows="3" readonly></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-primary" data-acao="copiar-pix" style="flex:1;">📋 Copiar código PIX</button>
+          <button type="button" class="btn-ghost" data-acao="pedidos" style="flex:1;">📦 Ver entrega</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="telaPedidos" class="panel oculto">
+      <div class="row-between" style="margin-bottom:14px;">
+        <button type="button" class="btn-ghost" data-acao="inicio">← Voltar à loja</button>
+        <button type="button" class="btn-ghost" data-acao="atualizar-pedidos">🔄 Atualizar status</button>
+      </div>
+      <h2 style="margin:0 0 12px;font-size:1.15rem;">Meus Pedidos & Entregas</h2>
+      <div id="listaPedidos"></div>
+    </section>
+
+    <section id="telaAdm" class="panel oculto">
+      <button type="button" class="btn-ghost" data-acao="inicio" style="margin-bottom:14px;">← Voltar</button>
+      <div class="box">
+        <strong style="display:block;margin-bottom:10px;">+ Cadastrar novo produto</strong>
+        <input id="admNome" class="input" type="text" placeholder="Título (ex: Conta God Human + Leopard)" style="margin-bottom:8px;">
+        <select id="admCategoria" class="input" style="margin-bottom:8px;">
+          <option value="FRUTAS_PERM">🔥 Conta com Frutas Permanentes</option>
+          <option value="MITICAS">🍊 Contas Blox Fruit com Frutas Raras</option>
+          <option value="V4">⭐ Promoção de Contas com V4</option>
+          <option value="ESPADAS">⚔️ Contas Blox Fruits com Espadas</option>
+          <option value="ROBUX">🪙 Robux na sua Conta</option>
+          <option value="PROMO">⭐ Promoção Blox Fruits</option>
+        </select>
+        <input id="admPreco" class="input" type="number" step="0.01" placeholder="Preço (ex: 9.90)" style="margin-bottom:8px;">
+        <input id="admImg" class="input" type="text" placeholder="URL da imagem (opcional)" style="margin-bottom:8px;">
+        <textarea id="admDesc" class="input" rows="2" placeholder="Descrição do produto" style="margin-bottom:8px;"></textarea>
+        <textarea id="admLinhas" class="input" rows="4" placeholder="Estoque (1 conta por linha): login:senha" style="margin-bottom:10px;"></textarea>
+        <button type="button" class="btn-primary" data-acao="salvar-prod" style="width:100%;">Salvar produto</button>
+      </div>
+      <div class="box">
+        <strong style="display:block;margin-bottom:8px;">Produtos ativos</strong>
+        <div id="admLista"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="modalConta" class="overlay oculto">
+    <div class="modal">
+      <div class="row-between">
+        <strong id="authTitulo">Entrar na Super Blox</strong>
+        <button type="button" class="btn-ghost" data-acao="fechar-conta">✕</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab ativo" id="tabLogin" data-acao="modo-login">Entrar</button>
+        <button type="button" class="tab" id="tabCadastro" data-acao="modo-cadastro">Criar conta</button>
+      </div>
+      <form id="formAuth">
+        <input id="authNome" class="input oculto" type="text" placeholder="Seu nome ou nick" style="margin-bottom:8px;">
+        <input id="authEmail" class="input" type="email" placeholder="Seu e-mail" required style="margin-bottom:8px;">
+        <input id="authSenha" class="input" type="password" placeholder="Senha (mín. 6 caracteres)" required style="margin-bottom:8px;">
+        <input id="authSenha2" class="input oculto" type="password" placeholder="Repita a senha" style="margin-bottom:8px;">
+        <div id="authErro" class="err-txt"></div>
+        <button type="submit" class="btn-primary" id="authSubmit" style="width:100%;padding:11px;">Continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+  <a class="fab-dc" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">💬 Suporte Discord</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script>
+    const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
+    const KEY_USERS = 'sb_local_users_v1';
+    const KEY_SESSION = 'sb_local_session_v1';
+    const KEY_PRODS = 'sb_local_prods_v1';
+    const KEY_ORDERS = 'sb_local_orders_v1';
+
+    const CATEGORIAS = [
+      { id: 'TODOS', label: 'Todos', titulo: '🔥 TODOS OS PRODUTOS' },
+      { id: 'FRUTAS_PERM', label: 'Frutas Perm', titulo: '🔥 CONTA COM FRUTAS PERMANENTES' },
+      { id: 'MITICAS', label: 'Míticas', titulo: '🍊 CONTAS COM FRUTAS RARAS' },
+      { id: 'V4', label: 'Raça V4', titulo: '⭐ PROMOÇÃO DE CONTAS COM V4' },
+      { id: 'ESPADAS', label: 'Espadas', titulo: '⚔️ CONTAS COM ESPADAS' },
+      { id: 'ROBUX', label: 'Robux', titulo: '🪙 ROBUX NA SUA CONTA' },
+      { id: 'PROMO', label: 'Promoções', titulo: '⭐ PROMOÇÃO BLOX FRUITS' }
+    ];
+
+    const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    let db = null, produtos = [], carrinho = [], desconto = 0, cupomAtivo = '', usuario = null, modoAuth = 'login', catAtiva = 'TODOS';
+
+    const readJson = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fallback; } catch { return fallback; } };
+    const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    function getCfg() {
+      const cfg = window.CONFIG || (typeof CONFIG !== 'undefined' ? CONFIG : null);
+      if (!cfg?.url || !cfg?.anonKey) return null;
+      return { url: String(cfg.url).replace(/\/+$/, ''), anonKey: String(cfg.anonKey).trim() };
+    }
+
+    function avisar(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('oculto');
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add('oculto'), 3200);
+    }
+
+    function setModoAuth(modo) {
+      modoAuth = modo;
+      const cad = modo === 'cadastro';
+      document.getElementById('tabLogin').classList.toggle('ativo', !cad);
+      document.getElementById('tabCadastro').classList.toggle('ativo', cad);
+      document.getElementById('authTitulo').textContent = cad ? 'Criar conta' : 'Entrar na Super Blox';
+      document.getElementById('authNome').classList.toggle('oculto', !cad);
+      document.getElementById('authSenha2').classList.toggle('oculto', !cad);
+      document.getElementById('authErro').textContent = '';
+    }
+
+    function isAdm() { return Boolean(usuario && ADMIN_EMAILS.includes((usuario.email || '').toLowerCase())); }
+    function mostrarTela(id) {
+      ['telaLoja', 'telaProduto', 'telaCheckout', 'telaPedidos', 'telaAdm'].forEach((t) => document.getElementById(t).classList.toggle('oculto', t !== id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function atualizarTopo() {
+      document.getElementById('btnConta').textContent = usuario ? (usuario.user_metadata?.nome || usuario.email.split('@')[0]) : 'Entrar';
+      document.getElementById('btnAdm').classList.toggle('oculto', !isAdm());
+      document.getElementById('qtdTopo').textContent = String(carrinho.reduce((a, i) => a + i.qtd, 0));
+      if (usuario?.email && !document.getElementById('pixEmail').value) {
+        document.getElementById('pixEmail').value = usuario.email;
+      }
+    }
+
+    function criarOuEntrarLocal(nome, email, password, isCadastro) {
+      const norm = email.toLowerCase();
+      const users = readJson(KEY_USERS, []);
+      let user = users.find((u) => u.email === norm);
+      if (isCadastro && user) {
+        user.password = password;
+        if (nome) user.user_metadata = { nome };
+      } else if (!user) {
+        user = { id: 'local_' + Date.now(), email: norm, password, user_metadata: { nome: nome || norm.split('@')[0] }, modo: 'local' };
+        users.push(user);
+      }
+      writeJson(KEY_USERS, users);
+      writeJson(KEY_SESSION, user);
+      usuario = user;
+      atualizarTopo();
+      return user;
+    }
+
+    function renderCats() {
+      document.getElementById('catsNav').innerHTML = CATEGORIAS.map((c) =>
+        `<button type="button" class="cat-chip ${catAtiva === c.id ? 'ativo' : ''}" data-acao="cat" data-id="${c.id}">${c.label}</button>`
+      ).join('');
+    }
+
+    async function carregarProdutos() {
+      if (db) {
+        try {
+          const { data, error } = await db.from('sb_produtos').select('*').order('criado', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            produtos = data;
+            writeJson(KEY_PRODS, produtos);
+            document.getElementById('statusDb').textContent = 'Entrega automática 24/7 • Supabase conectado';
+            renderVitrine();
+            if (isAdm()) renderAdm();
+            return;
+          }
+        } catch (_) {}
+      }
+      produtos = readJson(KEY_PRODS, []);
+      document.getElementById('statusDb').textContent = 'Loja online • PIX imediato';
+      renderVitrine();
+      if (isAdm()) renderAdm();
+    }
+
+    function renderVitrine() {
+      renderCats();
+      const q = (document.getElementById('campoBusca').value || '').trim().toLowerCase();
+      const lista = produtos.filter((p) => (!q || (p.name || '').toLowerCase().includes(q)) && (catAtiva === 'TODOS' || p.category === catAtiva));
+      const grupos = catAtiva === 'TODOS' ? CATEGORIAS.filter((c) => c.id !== 'TODOS') : CATEGORIAS.filter((c) => c.id === catAtiva);
+
+      const html = grupos.map((cat) => {
+        const itens = lista.filter((p) => p.category === cat.id);
+        if (!itens.length) return '';
+        return `
+          <div class="sec-header">
+            <h2 class="sec-title">${cat.titulo}</h2>
+            <span class="sec-tag">${itens.length} item(ns)</span>
+          </div>
+          <div class="grid">
+            ${itens.map((p) => `
+              <article class="card">
+                <div class="card-thumb" data-acao="ver-prod" data-id="${p.id}">
+                  <span class="auto-badge">⚡ AUTOMÁTICA</span>
+                  ${p.image ? `<img src="${p.image}" alt="${p.name}">` : ''}
+                </div>
+                <div class="card-body">
+                  <div class="card-title">${p.name}</div>
+                  <div class="card-desc">${p.description || 'Entrega automática após aprovação do PIX.'}</div>
+                  <div class="card-footer">
+                    <div class="price-row">
+                      <span class="price">${brl(p.price)}</span>
+                      <span class="stock ${p.estoque > 0 ? '' : 'zero'}">${p.estoque > 0 ? `${p.estoque} disp.` : 'Esgotado'}</span>
+                    </div>
+                    <button type="button" class="btn-primary" data-acao="comprar-direto" data-id="${p.id}" style="width:100%;" ${p.estoque > 0 ? '' : 'disabled'}>
+                      ${p.estoque > 0 ? '⚡ Comprar agora' : 'Esgotado'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('secoesVitrine').innerHTML = html || `
+        <div class="box" style="text-align:center;padding:28px;">
+          <strong>Nenhum produto encontrado</strong>
+          <p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Entre com <strong>otaviolsuwie@gmail.com</strong> e clique em <strong>⚙️ ADM</strong> para adicionar produtos.</p>
+        </div>
+      `;
+    }
+
+    function abrirProduto(id) {
+      const p = produtos.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('conteudoProduto').innerHTML = `
+        <div class="box">
+          <span class="status-pill"><span class="status-dot"></span>Entrega automática imediata</span>
+          <h1 style="margin:6px 0;font-size:1.35rem;">${p.name}</h1>
+          <div style="font-size:1.5rem;font-weight:900;color:#86efac;margin:8px 0;">${brl(p.price)}</div>
+          <p style="color:var(--muted);font-size:13.5px;line-height:1.5;">${p.description || 'Conta verificada com entrega imediata na tela após pagamento PIX.'}</p>
+          <button type="button" class="btn-primary" data-acao="comprar-direto" data-id="${p.id}" style="width:100%;padding:13px;margin-top:10px;" ${p.estoque > 0 ? '' : 'disabled'}>
+            ${p.estoque > 0 ? '⚡ Comprar agora via PIX' : 'Esgotado'}
+          </button>
+        </div>
+      `;
+      mostrarTela('telaProduto');
+    }
+
+    function renderCheckout() {
+      const lista = document.getElementById('chkItens');
+      lista.innerHTML = carrinho.length
+        ? carrinho.map((i) => `<div class="row-between" style="padding:6px 0;"><div><strong>${i.name}</strong> <span style="color:var(--muted);font-size:12px;">(x${i.qtd})</span></div><strong>${brl(i.price * i.qtd)}</strong></div>`).join('')
+        : '<div style="color:var(--muted);font-size:13px;">Seu carrinho está vazio.</div>';
+      const sub = carrinho.reduce((a, i) => a + i.price * i.qtd, 0);
+      document.getElementById('chkTotal').textContent = brl(Math.max(0, sub * (1 - desconto)));
+      document.getElementById('pixErro').textContent = '';
+      atualizarTopo();
+    }
+
+    async function renderPedidos() {
+      const el = document.getElementById('listaPedidos');
+      const emailBusca = (usuario?.email || document.getElementById('pixEmail').value || '').trim().toLowerCase();
+      let listaDb = [];
+
+      if (db && emailBusca) {
+        try {
+          const { data } = await db.from('sb_pedidos').select('*').eq('email', emailBusca).order('criado', { ascending: false });
+          if (Array.isArray(data)) listaDb = data;
+        } catch (_) {}
+      }
+
+      const locais = readJson(KEY_ORDERS, []).filter((o) => !emailBusca || (o.email || '').toLowerCase() === emailBusca);
+      const todos = [...listaDb, ...locais];
+
+      el.innerHTML = todos.length
+        ? todos.map((p) => `
+            <div class="box">
+              <div class="row-between">
+                <strong>${p.produto_nome}</strong>
+                <span class="status-pill" style="margin:0;">${p.status || 'aguardando_pagamento'}</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">Valor: ${brl(p.valor || 0)}</div>
+              <div class="cred-box">${p.credencial || 'Aguardando confirmação do PIX para liberar login e senha.'}</div>
+            </div>
+          `).join('')
+        : '<div class="box" style="color:var(--muted);text-align:center;">Nenhum pedido registrado ainda.</div>';
+    }
+
+    function renderAdm() {
+      document.getElementById('admLista').innerHTML = produtos.map((p) => `
+        <div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--border);">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="font-size:12px;color:#86efac;">${brl(p.price)} • ${p.estoque} em estoque</div>
+          </div>
+          <button type="button" class="btn-danger" data-acao="del-prod" data-id="${p.id}">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('campoBusca').addEventListener('input', renderVitrine);
+
+    document.getElementById('formAuth').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authErro');
+      errEl.textContent = '';
+      const nome = document.getElementById('authNome').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authSenha').value;
+      const password2 = document.getElementById('authSenha2').value;
+
+      if (modoAuth === 'cadastro') {
+        if (!nome) return (errEl.textContent = 'Digite seu nome ou nick.');
+        if (password.length < 6) return (errEl.textContent = 'Senha mínima de 6 caracteres.');
+        if (password !== password2) return (errEl.textContent = 'As senhas não conferem.');
+      }
+
+      if (db) {
+        try {
+          const res = modoAuth === 'cadastro'
+            ? await db.auth.signUp({ email, password, options: { data: { nome } } })
+            : await db.auth.signInWithPassword({ email, password });
+          if (!res.error && (res.data?.session?.user || res.data?.user)) {
+            usuario = res.data?.session?.user || res.data?.user;
+            atualizarTopo();
+            document.getElementById('modalConta').classList.add('oculto');
+            avisar('Sessão iniciada!');
+            return;
+          }
+        } catch (_) {}
+      }
+
+      criarOuEntrarLocal(nome, email, password, modoAuth === 'cadastro');
+      document.getElementById('modalConta').classList.add('oculto');
+      avisar(modoAuth === 'cadastro' ? 'Conta criada!' : 'Bem-vindo de volta!');
+    });
+
+    document.addEventListener('click', async (e) => {
+      const el = e.target.closest('[data-acao]');
+      if (!el) return;
+      const acao = el.dataset.acao, id = el.dataset.id;
+
+      if (acao === 'inicio') return mostrarTela('telaLoja');
+      if (acao === 'cat') { catAtiva = id; return renderVitrine(); }
+      if (acao === 'ver-prod') return abrirProduto(id);
+      if (acao === 'fechar-conta') return document.getElementById('modalConta').classList.add('oculto');
+      if (acao === 'modo-login') return setModoAuth('login');
+      if (acao === 'modo-cadastro') return setModoAuth('cadastro');
+      if (acao === 'conta') {
+        if (usuario) {
+          if (confirm(`Sair da conta ${usuario.email}?`)) {
+            if (db) { try { await db.auth.signOut(); } catch (_) {} }
+            localStorage.removeItem(KEY_SESSION);
+            usuario = null;
+            atualizarTopo();
+            avisar('Você saiu da conta.');
+          }
+          return;
+        }
+        setModoAuth('login');
+        return document.getElementById('modalConta').classList.remove('oculto');
+      }
+      if (acao === 'ir-checkout') {
+        document.getElementById('areaQrCode').classList.add('oculto');
+        renderCheckout();
+        return mostrarTela('telaCheckout');
+      }
+      if (acao === 'pedidos' || acao === 'atualizar-pedidos') {
+        await renderPedidos();
+        return mostrarTela('telaPedidos');
+      }
+      if (acao === 'adm') {
+        if (!isAdm()) return avisar('Acesso restrito ao ADM.');
+        renderAdm();
+        return mostrarTela('telaAdm');
+      }
+      if (acao === 'comprar-direto') {
+        const p = produtos.find((x) => x.id === id);
+        if (!p || p.estoque <= 0) return avisar('Produto esgotado.');
+        carrinho = [{ ...p, qtd: 1 }];
+        document.getElementById('areaQrCode').classList.add('oculto');
+        renderCheckout();
+        return mostrarTela('telaCheckout');
+      }
+      if (acao === 'aplicar-cupom') {
+        const c = document.getElementById('chkCupom').value.trim().toUpperCase();
+        desconto = (c === 'SUPER10' || c === 'RD700') ? 0.10 : 0;
+        cupomAtivo = desconto ? c : '';
+        renderCheckout();
+        return avisar(desconto ? 'Cupom de 10% aplicado!' : 'Cupom inválido.');
+      }
+      if (acao === 'gerar-pix') {
+        const errEl = document.getElementById('pixErro');
+        errEl.textContent = '';
+        if (!carrinho.length) return (errEl.textContent = 'Adicione um produto ao carrinho primeiro.');
+
+        const email = document.getElementById('pixEmail').value.trim();
+        const cpf = document.getElementById('pixCpf').value.replace(/\D/g, '');
+        if (!email || !email.includes('@')) return (errEl.textContent = 'Informe um e-mail válido.');
+        if (cpf.length !== 11) return (errEl.textContent = 'Digite um CPF válido com 11 números.');
+
+        const btn = document.getElementById('btnGerarPix');
+        btn.disabled = true;
+        btn.textContent = 'Gerando QR Code PIX...';
+
+        const sub = carrinho.reduce((a, i) => a + i.price * i.qtd, 0);
+        const total = Number(Math.max(0.5, sub * (1 - desconto)).toFixed(2));
+        const item = carrinho[0];
+        const pedidoId = 'ped_' + Date.now();
+
+        try {
+          const cfg = getCfg();
+          if (!cfg) throw new Error('Configuração do Supabase ausente no config.js.');
+
+          if (db) {
+            try {
+              await db.from('sb_pedidos').insert([{
+                email,
+                produto_id: item.id,
+                produto_nome: item.name,
+                quantidade: item.qtd,
+                valor: total,
+                cpf,
+                status: 'aguardando_pagamento'
+              }]);
+            } catch (_) {}
+          }
+
+          const resp = await fetch(`${cfg.url}/functions/v1/pix`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${cfg.anonKey}`,
+              'apikey': cfg.anonKey
+            },
+            body: JSON.stringify({
+              pedido_id: pedidoId,
+              valor: total,
+              descricao: item.name,
+              email,
+              cpf,
+              nome: usuario?.user_metadata?.nome || email.split('@')[0]
+            })
+          });
+
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || data.error) {
+            throw new Error(data.error || `Erro HTTP ${resp.status} ao gerar PIX.`);
+          }
+
+          const qrBase64 = data.qrCodeImage || data.encodedImage || data.qr_code_base64;
+          const copiaCola = data.payload || data.copyPaste || data.qr_code || '';
+
+          if (qrBase64) {
+            document.getElementById('imgQrCode').src = qrBase64.startsWith('data:') ? qrBase64 : `data:image/png;base64,${qrBase64}`;
+          }
+          document.getElementById('txtCopiaCola').value = copiaCola;
+          document.getElementById('areaQrCode').classList.remove('oculto');
+
+          const orders = readJson(KEY_ORDERS, []);
+          orders.unshift({ id: pedidoId, email, produto_nome: item.name, valor: total, status: 'AGUARDANDO PIX', credencial: 'Aguardando pagamento PIX.' });
+          writeJson(KEY_ORDERS, orders);
+
+          carrinho = [];
+          atualizarTopo();
+          avisar('QR Code PIX gerado com sucesso!');
+        } catch (err) {
+          errEl.textContent = err?.message || 'Não foi possível conectar ao servidor PIX. Verifique sua internet/DNS.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '💠 Gerar QR Code PIX agora';
+        }
+        return;
+      }
+      if (acao === 'copiar-pix') {
+        const txt = document.getElementById('txtCopiaCola').value;
+        if (!txt) return;
+        try { await navigator.clipboard.writeText(txt); } catch (_) {}
+        return avisar('Código PIX copiado!');
+      }
+      if (acao === 'salvar-prod') {
+        if (!isAdm()) return;
+        const linhas = document.getElementById('admLinhas').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        const novo = {
+          id: 'p_' + Date.now(),
+          name: document.getElementById('admNome').value.trim(),
+          category: document.getElementById('admCategoria').value,
+          price: parseFloat(document.getElementById('admPreco').value),
+          image: document.getElementById('admImg').value.trim(),
+          description: document.getElementById('admDesc').value.trim(),
+          estoque: linhas.length,
+          _linhas: linhas
+        };
+        if (!novo.name || isNaN(novo.price) || novo.price <= 0) return avisar('Preencha título e preço.');
+        if (db) {
+          try {
+            const { id: _i, _linhas: _l, ...dbProd } = novo;
+            await db.from('sb_produtos').insert([dbProd]);
+          } catch (_) {}
+        }
+        produtos.unshift(novo);
+        writeJson(KEY_PRODS, produtos);
+        ['admNome', 'admPreco', 'admImg', 'admDesc', 'admLinhas'].forEach((k) => (document.getElementById(k).value = ''));
+        renderVitrine();
+        renderAdm();
+        return avisar(`Produto salvo com ${linhas.length} conta(s)!`);
+      }
+      if (acao === 'del-prod') {
+        if (db) { try { await db.from('sb_produtos').delete().eq('id', id); } catch (_) {} }
+        produtos = produtos.filter((p) => p.id !== id);
+        writeJson(KEY_PRODS, produtos);
+        renderVitrine();
+        renderAdm();
+      }
+    });
+
+    (async () => {
+      usuario = readJson(KEY_SESSION, null);
+      atualizarTopo();
+      const cfg = getCfg();
+      try {
+        if (window.supabase && cfg) {
+          db = window.supabase.createClient(cfg.url, cfg.anonKey);
+          const { data } = await db.auth.getSession();
+          if (data?.session?.user) { usuario = data.session.user; atualizarTopo(); }
+        }
+      } catch (_) {}
+      await carregarProdutos();
+    })();
+  </script>
+</body>
+</html>
