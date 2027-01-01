@@ -1,46 +1,166 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meus pedidos | SUPER BLOX</title><link rel="stylesheet" href="style.css">
-<style>.chat{border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.bolha{background:var(--panel);border-radius:4px 16px 16px 16px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}.chat img{max-width:240px;width:100%}.chat textarea,.chat input{width:100%;background:var(--panel);color:var(--text);margin:6px 0}</style></head>
-<body><header><a class="logo" href="index.html">SUPER BLOX</a></header>
-<main><h2>Meus pedidos</h2><p id="msg" role="status"></p><div id="lista"></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
-<script>
-const $=s=>document.querySelector(s), db=supabase.createClient(CONFIG.url,CONFIG.anonKey);
-const el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
-let admin=false, antes='';
-const fala=t=>el('p',{className:'bolha',textContent:'SUPER BLOX: '+t});
-function pedido(o){
-  const c=el('div',{className:'chat'},el('strong',{textContent:`${o.product} | R$ ${Number(o.total).toFixed(2)}`}));
-  if(o.status==='entregue') c.append(fala('Pagamento confirmado! Aqui está sua conta:\n'+o.secret));
-  else if(o.status==='pago') c.append(fala('Pagamento recebido. A entrega será feita pelo suporte.'));
-  else if(o.status!=='pendente') c.append(fala('Pedido '+o.status+'.'));
-  else{
-    const cpf=el('input',{placeholder:'Seu CPF (só números)',inputMode:'numeric'}), area=el('div');
-    const b=el('button',{textContent:'Pagar com PIX',onclick:async()=>{
-      b.disabled=true;
-      const {data,error}=await db.functions.invoke('pix',{body:{order_id:o.id,cpf:cpf.value}});
-      b.disabled=false;
-      if(error) return area.replaceChildren(fala('O PIX ainda não está disponível. Fale com o suporte.'));
-      area.replaceChildren(el('img',{src:'data:image/png;base64,'+data.qr,alt:'QR Code PIX'}),el('textarea',{value:data.code,rows:4,readOnly:true}),el('button',{textContent:'Copiar código PIX',onclick:()=>navigator.clipboard.writeText(data.code)}));
-    }});
-    c.append(fala('Pedido criado. Pague em até 30 minutos.'),cpf,b,area);
-    if(admin) c.append(el('button',{textContent:'ADM: confirmar pagamento e entregar',onclick:async()=>{
-      if(!confirm('Você conferiu que o dinheiro caiu?')) return;
-      await db.rpc('admin_deliver',{oid:o.id}); carregar();}}));
-  }
-  return c;
-}
-async function carregar(){
-  const {data,error}=await db.rpc('my_orders');
-  if(error) return $('#msg').textContent='Erro: '+error.message;
-  const agora=JSON.stringify(data); if(agora===antes) return; antes=agora;
-  $('#lista').replaceChildren(...data.map(pedido));
-  if(!data.length) $('#lista').textContent='Você ainda não tem pedidos.';
-}
-(async()=>{
-  const {data:{user}}=await db.auth.getUser();
-  if(!user) return $('#msg').textContent='Entre na sua conta pela loja.';
-  const {data}=await db.from('profiles').select('role').eq('id',user.id).single();
-  admin=data?.role==='admin'; carregar(); setInterval(carregar,10000);
-})();
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meus pedidos | SUPER BLOK</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chat { border: 1px solid var(--line); border-radius: 18px; padding: 12px; margin: 12px 0; }
+    .bolha { background: var(--panel); padding: 10px 12px; border-radius: 12px; margin: 6px 0; white-space: pre-wrap; }
+    .qr-img { display: block; max-width: 240px; width: 100%; height: auto; margin: 8px 0; border-radius: 10px; }
+    .pix-code { width: 100%; min-height: 76px; margin: 6px 0; padding: 8px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">SUPER BLOK</a>
+  </header>
+
+  <main>
+    <h2>Meus pedidos</h2>
+    <p id="msg" role="status"></p>
+    <div id="lista"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const db = supabase.createClient(CONFIG.url, CONFIG.anonKey);
+    const el = (t, p = {}, ...k) => {
+      const n = Object.assign(document.createElement(t), p);
+      n.append(...k);
+      return n;
+    };
+
+    let admin = false;
+    let antes = "";
+
+    const fala = (t) => el("p", { className: "bolha", textContent: "SUPER BLOK: " + t });
+
+    function pedido(o) {
+      const c = el("div", { className: "chat" });
+      c.append(el("strong", { textContent: `${o.product} | R$ ${Number(o.total).toFixed(2)}` }));
+
+      if (o.status === "entregue") {
+        c.append(fala("Pagamento confirmado! Aqui está sua conta:\n" + (o.secret || "")));
+      } else if (o.status === "pago") {
+        c.append(fala("Pagamento recebido. A entrega será feita pelo suporte."));
+      } else if (o.status === "pendente") {
+        c.append(fala("Pedido " + o.status + "."));
+      } else {
+        c.append(fala("Status: " + o.status + "."));
+      }
+
+      const cpf = el("input", {
+        placeholder: "Seu CPF (só números)",
+        inputMode: "numeric",
+      });
+      const area = el("div");
+      const b = el("button", {
+        textContent: "Pagar com PIX",
+        onclick: async () => {
+          const cpfLimpo = String(cpf.value || "").replace(/\D/g, "");
+          if (cpfLimpo.length !== 11 && cpfLimpo.length !== 14) {
+            area.replaceChildren(fala("Informe um CPF/CNPJ válido com 11 ou 14 dígitos."));
+            return;
+          }
+
+          b.disabled = true;
+          area.replaceChildren(fala("Gerando QR Code PIX..."));
+
+          const { data, error } = await db.functions.invoke("pix", {
+            body: { order_id: o.id, cpf: cpfLimpo },
+          });
+
+          b.disabled = false;
+
+          if (error) {
+            area.replaceChildren(fala("Erro no PIX: " + error.message));
+            return;
+          }
+
+          if (!data || !data.qr) {
+            area.replaceChildren(fala("O PIX não retornou QR Code. Tente novamente."));
+            return;
+          }
+
+          const codeBox = el("textarea", {
+            className: "pix-code",
+            readOnly: true,
+            value: data.code || "",
+          });
+
+          area.replaceChildren(
+            el("img", {
+              className: "qr-img",
+              src: "data:image/png;base64," + data.qr,
+              alt: "QR Code PIX",
+            }),
+            codeBox
+          );
+        },
+      });
+
+      c.append(fala("Pedido criado. Pague em até 30 minutos."), cpf, b, area);
+
+      if (admin) {
+        c.append(
+          el("button", {
+            textContent: "ADM: confirmar pagamento e entregar",
+            onclick: async () => {
+              if (!confirm("Você conferiu que o dinheiro caiu?")) return;
+              const { error } = await db.rpc("admin_deliver", { oid: o.id });
+              if (error) {
+                area.replaceChildren(fala("Erro ao entregar: " + error.message));
+                return;
+              }
+              carregar();
+            },
+          })
+        );
+      }
+
+      return c;
+    }
+
+    async function carregar() {
+      const { data, error } = await db.rpc("my_orders");
+      if (error) {
+        $("#msg").textContent = "Erro: " + error.message;
+        return;
+      }
+
+      const agora = JSON.stringify(data);
+      if (agora === antes) return;
+      antes = agora;
+
+      $("#msg").textContent = "";
+      $("#lista").replaceChildren(...(data || []).map(pedido));
+      if (!data || !data.length) {
+        $("#lista").textContent = "Você ainda não tem pedidos.";
+      }
+    }
+
+    (async () => {
+      const { data: auth } = await db.auth.getUser();
+      const user = auth?.user;
+      if (!user) {
+        $("#msg").textContent = "Entre na sua conta pela loja.";
+        return;
+      }
+
+      const { data: perfil } = await db
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .single();
+
+      admin = perfil?.role === "admin";
+      await carregar();
+      setInterval(carregar, 10000);
+    })();
+  </script>
+</body>
+</html>
