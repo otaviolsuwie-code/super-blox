@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUPER BLOX — Loja Oficial</title>
+  <style>
+    :root {
+      --bg: #070212;
+      --bg-glow: rgba(124, 58, 237, 0.36);
+      --card: #120726;
+      --card-2: #190936;
+      --purple: #7c3aed;
+      --purple-2: #9333ea;
+      --border: rgba(168, 85, 247, 0.38);
+      --text: #f8f5ff;
+      --muted: #c2b2e6;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(circle at 50% -6%, var(--bg-glow), transparent 48%),
+        radial-gradient(circle at 85% 24%, rgba(109, 40, 217, 0.22), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .oculto { display: none !important; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 14px 110px; }
+    .hdr-wrap { position: sticky; top: 10px; z-index: 80; margin-bottom: 20px; }
+    .hdr {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(17, 7, 37, 0.96); border: 1px solid rgba(168, 85, 247, 0.55);
+      backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .hdr-esq, .hdr-dir { display: flex; align-items: center; gap: 5px; }
+    .hdr-dir { justify-content: flex-end; }
+    .hdr-logo {
+      width: 54px; height: 54px; margin: -12px 2px; border-radius: 999px;
+      background: radial-gradient(circle at 35% 25%, #3b1278, #120426 75%);
+      border: 2px solid #a855f7; color: #fff; font-weight: 950; font-size: 9.5px; line-height: 1.05;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .pill {
+      background: #1c0b3d; border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .btn-roxo {
+      background: linear-gradient(90deg, var(--purple), var(--purple-2));
+      border: 1px solid rgba(216, 180, 254, 0.25); color: #fff; border-radius: 10px;
+      padding: 10px 14px; font-size: 12.5px; font-weight: 850; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
+    }
+    .btn-pill { border-radius: 999px; padding: 6px 11px; font-size: 11.5px; }
+    .btn-perigo {
+      background: #7f1d1d; border: 1px solid #ef4444; color: #fff;
+      border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .campo, select.campo, textarea.campo {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: #0c041b; color: #fff;
+      font-size: 14px; font-family: inherit; margin-bottom: 10px;
+    }
+    .banner-hero {
+      border-radius: 18px; overflow: hidden; border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: linear-gradient(125deg, #3b0764 0%, #6d28d9 52%, #1e1b4b 100%); margin-bottom: 14px;
+    }
+    .banner-hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .banner-txt { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .dc-card {
+      padding: 14px 16px; border-radius: 16px; background: #130729;
+      border: 1px solid rgba(168, 85, 247, 0.5); display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px;
+    }
+    .dc-esq { display: flex; align-items: center; gap: 12px; }
+    .dc-icon { width: 38px; height: 38px; border-radius: 11px; background: #5865f2; display: grid; place-items: center; font-weight: 900; }
+    .cat-bloco { margin-top: 26px; }
+    .cat-titulo { text-align: center; margin: 0; font-size: 1.1rem; font-weight: 950; text-transform: uppercase; }
+    .cat-sub { text-align: center; margin: 4px 0 14px; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.14em; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    .prod-card { background: var(--card); border: 1px solid rgba(168, 85, 247, 0.38); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .prod-capa { position: relative; width: 100%; aspect-ratio: 1 / 1.04; border-radius: 12px; overflow: hidden; background: #2e1065; cursor: pointer; }
+    .prod-capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .estoque-badge { font-size: 11px; font-weight: 800; color: #86efac; }
+    .estoque-badge.zero { color: #fca5a5; }
+    .painel { background: var(--card); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 18px; padding: 16px; margin-top: 10px; }
+    .box-escuro { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .upsell-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 12px; background: #120624; margin-top: 8px; }
+    .cred-box { margin-top: 8px; padding: 10px; border-radius: 10px; background: #080214; border: 1px dashed var(--green); color: #bbf7d0; font-family: monospace; font-size: 12px; white-space: pre-wrap; }
+    .overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(4, 1, 12, 0.86); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal { width: min(440px, 100%); background: #130628; border: 1.5px solid rgba(168, 85, 247, 0.65); border-radius: 18px; padding: 18px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #0b0318; padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin: 12px 0; }
+    .auth-tab { border: 0; border-radius: 9px; padding: 9px; font-weight: 800; font-size: 13px; cursor: pointer; background: transparent; color: var(--muted); }
+    .auth-tab.ativo { background: linear-gradient(90deg, var(--purple), var(--purple-2)); color: #fff; }
+    .msg-erro { color: #fca5a5; font-size: 12px; min-height: 18px; margin-bottom: 8px; word-break: break-word; }
+    .fab-sup { position: fixed; right: 14px; bottom: 14px; z-index: 60; background: linear-gradient(90deg, var(--purple), var(--purple-2)); color: #fff; text-decoration: none; font-weight: 900; font-size: 11.5px; padding: 10px 14px; border-radius: 999px; }
+    .toast { position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%); z-index: 1300; background: #230c47; border: 1px solid #c084fc; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr-wrap">
+      <header class="hdr">
+        <div class="hdr-esq">
+          <button type="button" class="pill" data-acao="buscar">🔍</button>
+          <span class="pill"><span class="dot"></span>Online</span>
+        </div>
+        <button type="button" class="hdr-logo" data-acao="inicio">SUPER<br>BLOX</button>
+        <div class="hdr-dir">
+          <button type="button" class="pill oculto" data-acao="adm" id="btnAdm">⚙️ ADM</button>
+          <a class="pill oculto" href="./pedidos.html" id="btnPedidos">📦</a>
+          <button type="button" class="pill" data-acao="conta" id="btnConta">Entrar</button>
+          <button type="button" class="btn-roxo btn-pill" data-acao="ir-checkout">🛒 <span id="qtdTopo">0</span></button>
+        </div>
+      </header>
+    </div>
+
+    <main id="telaLoja">
+      <div id="barraBusca" class="oculto" style="margin-bottom:14px;">
+        <input id="campoBusca" class="campo" style="margin:0;" type="search" placeholder="Pesquisar contas, frutas perm, V4 ou Robux...">
+      </div>
+      <section class="banner-hero">
+        <img src="./banner.jpg" alt="Super Blox" onerror="this.style.display='none'">
+        <div class="banner-txt">
+          <div>
+            <div style="font-weight:950;font-size:1.05rem;">🔥 CONTAS BLOX FRUITS • SUPER BLOX</div>
+            <div id="statusDb" style="font-size:0.8rem;color:var(--muted);">A verificar ligação...</div>
+          </div>
+          <button type="button" class="btn-roxo" data-acao="ir-checkout">Ir ao checkout</button>
+        </div>
+      </section>
+      <section class="dc-card">
+        <div class="dc-esq">
+          <div class="dc-icon">DC</div>
+          <div>
+            <strong style="font-size:0.92rem;">🎉 Sorteios diários no Discord</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">Comunidade oficial da Super Blox</div>
+          </div>
+        </div>
+        <a class="pill" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">Entrar →</a>
+      </section>
+      <div id="secoesVitrine"></div>
+    </main>
+
+    <section id="telaProduto" class="painel oculto">
+      <button type="button" class="pill" data-acao="inicio" style="margin-bottom:12px;">← Voltar</button>
+      <div id="conteudoProduto"></div>
+    </section>
+
+    <section id="telaCheckout" class="painel oculto">
+      <button type="button" class="pill" data-acao="inicio" style="margin-bottom:12px;">← Voltar</button>
+      <div class="box-escuro">
+        <strong>Itens no carrinho</strong>
+        <div id="chkItens"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <input id="chkCupom" class="campo" style="margin:0;flex:1;" type="text" placeholder="CUPOM (ex: SUPER10)">
+          <button type="button" class="pill" data-acao="aplicar-cupom">Aplicar</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:950;font-size:1.15rem;margin-top:12px;">
+          <span>Total</span><span id="chkTotal">R$ 0,00</span>
+        </div>
+        <button type="button" class="btn-roxo" data-acao="finalizar-pedido" style="width:100%;padding:13px;margin-top:12px;">🔒 Confirmar pedido e ir para PIX</button>
+      </div>
+    </section>
+
+    <section id="telaAdm" class="painel oculto">
+      <button type="button" class="pill" data-acao="inicio" style="margin-bottom:12px;">← Voltar</button>
+      <div class="box-escuro">
+        <strong>+ Criar produto</strong>
+        <input id="admNome" class="campo" type="text" placeholder="Título do produto" style="margin-top:10px;">
+        <select id="admCategoria" class="campo">
+          <option value="FRUTAS_PERM">🔥 Conta com Frutas Permanentes</option>
+          <option value="MITICAS">🍊 Contas Blox Fruit com Frutas Raras</option>
+          <option value="V4">⭐ Promoção de Contas com V4</option>
+          <option value="ESPADAS">⚔️ Contas Blox Fruits com Espadas</option>
+          <option value="ROBUX">🪙 Robux na sua Conta</option>
+          <option value="PROMO">⭐ Promoção Blox Fruits</option>
+        </select>
+        <input id="admPreco" class="campo" type="number" step="0.01" placeholder="Preço (ex: 9.90)">
+        <input id="admImg" class="campo" type="text" placeholder="URL da imagem (opcional)">
+        <textarea id="admDesc" class="campo" rows="2" placeholder="Descrição"></textarea>
+        <textarea id="admLinhas" class="campo" rows="4" placeholder="1 por linha, ex: login:8$77$ | senha isjdhs"></textarea>
+        <button type="button" class="btn-roxo" data-acao="salvar-prod" style="width:100%;">Guardar produto</button>
+      </div>
+      <div class="box-escuro">
+        <strong>Produtos cadastrados</strong>
+        <div id="admLista"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="modalConta" class="overlay oculto">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="authTitulo">Entrar na Super Blox</strong>
+        <button type="button" class="pill" data-acao="fechar-conta">✕</button>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab ativo" id="tabLogin" data-acao="modo-login">Entrar</button>
+        <button type="button" class="auth-tab" id="tabCadastro" data-acao="modo-cadastro">Criar conta</button>
+      </div>
+      <form id="formAuth">
+        <input id="authNome" class="campo oculto" type="text" placeholder="Seu nome ou nick do Roblox">
+        <input id="authEmail" class="campo" type="email" placeholder="Seu e-mail" required>
+        <input id="authSenha" class="campo" type="password" placeholder="Senha (mín. 6 caracteres)" required>
+        <input id="authSenha2" class="campo oculto" type="password" placeholder="Repita a senha">
+        <div id="authErro" class="msg-erro"></div>
+        <button type="submit" class="btn-roxo" id="authSubmit" style="width:100%;padding:12px;">Entrar na conta</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+  <a class="fab-sup" href="https://discord.gg/VJ2xrDZVEd" target="_blank" rel="noopener">💬 SUPORTE</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script>
+    const ADMIN_EMAILS = ['otaviolsuwie@gmail.com'];
+    const KEY_SESSION = 'sb_local_session_v1';
+    const KEY_PRODS = 'sb_local_prods_v1';
+    const CATEGORIAS = [
+      { id: 'FRUTAS_PERM', titulo: '🔥 CONTA COM FRUTAS PERMANENTES', sub: 'OFERTAS POR TEMPO LIMITADO' },
+      { id: 'MITICAS', titulo: '🍊 CONTAS BLOX FRUIT COM FRUTAS RARAS', sub: 'OFERTAS POR TEMPO LIMITADO' },
+      { id: 'V4', titulo: '⭐ PROMOÇÃO DE CONTAS COM V4', sub: 'OFERTAS POR TEMPO LIMITADO' },
+      { id: 'ESPADAS', titulo: '⚔️ CONTAS BLOX FRUITS COM ESPADAS', sub: 'OFERTAS POR TEMPO LIMITADO' },
+      { id: 'ROBUX', titulo: '🪙 ROBUX NA SUA CONTA', sub: 'OFERTAS POR TEMPO LIMITADO' },
+      { id: 'PROMO', titulo: '⭐ PROMOÇÃO BLOX FRUITS', sub: 'OFERTAS POR TEMPO LIMITADO' }
+    ];
+    const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    let db = null, produtos = [], carrinho = [], desconto = 0, cupomAtivo = '', usuario = null, modoAuth = 'login', modoOffline = false;
+
+    const readJson = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fallback; } catch { return fallback; } };
+    const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+    const isRedeError = (err) => /failed to fetch|networkerror|load failed|nxdomain/i.test(err?.message || String(err || ''));
+
+    function getCfg() {
+      const cfg = window.CONFIG || (typeof CONFIG !== 'undefined' ? CONFIG : null);
+      if (!cfg?.url || !cfg?.anonKey) return null;
+      return { url: String(cfg.url).replace(/\/+$/, ''), anonKey: String(cfg.anonKey).trim() };
+    }
+
+    function avisar(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('oculto');
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add('oculto'), 3200);
+    }
+
+    function setModoAuth(modo) {
+      modoAuth = modo;
+      const cad = modo === 'cadastro';
+      document.getElementById('tabLogin').classList.toggle('ativo', !cad);
+      document.getElementById('tabCadastro').classList.toggle('ativo', cad);
+      document.getElementById('authTitulo').textContent = cad ? 'Criar nova conta' : 'Entrar na Super Blox';
+      document.getElementById('authNome').classList.toggle('oculto', !cad);
+      document.getElementById('authSenha2').classList.toggle('oculto', !cad);
+      document.getElementById('authSubmit').textContent = cad ? 'Cadastrar agora' : 'Entrar na conta';
+      document.getElementById('authErro').textContent = '';
+    }
+
+    function isAdm() { return Boolean(usuario && ADMIN_EMAILS.includes((usuario.email || '').toLowerCase())); }
+    function mostrarTela(id) {
+      ['telaLoja', 'telaProduto', 'telaCheckout', 'telaAdm'].forEach((t) => document.getElementById(t).classList.toggle('oculto', t !== id));
+    }
+    function atualizarTopo() {
+      document.getElementById('btnConta').textContent = usuario ? (usuario.user_metadata?.nome || usuario.email.split('@')[0]) : 'Entrar';
+      document.getElementById('btnPedidos').classList.toggle('oculto', !usuario);
+      document.getElementById('btnAdm').classList.toggle('oculto', !isAdm());
+      document.getElementById('qtdTopo').textContent = String(carrinho.reduce((a, i) => a + i.qtd, 0));
+    }
+
+    async function carregarProdutos() {
+      if (db) {
+        const { data, error } = await db.from('sb_produtos').select('*').order('criado', { ascending: false });
+        if (!error) {
+          produtos = data || [];
+          writeJson(KEY_PRODS, produtos);
+          modoOffline = false;
+          document.getElementById('statusDb').textContent = 'Ligado ao Supabase • PIX automático ativo';
+          renderVitrine(document.getElementById('campoBusca').value);
+          if (isAdm()) renderAdm();
+          return;
+        }
+        if (isRedeError(error)) modoOffline = true;
+      }
+      produtos = readJson(KEY_PRODS, []);
+      document.getElementById('statusDb').textContent = 'Sem ligação ao Supabase — verifica o config.js e a sessão';
+      renderVitrine(document.getElementById('campoBusca').value);
+      if (isAdm()) renderAdm();
+    }
+
+    function renderVitrine(filtro = '') {
+      const q = filtro.trim().toLowerCase();
+      const lista = produtos.filter((p) => !q || (p.name || '').toLowerCase().includes(q));
+      document.getElementById('secoesVitrine').innerHTML = CATEGORIAS.map((cat) => {
+        const itens = lista.filter((p) => p.category === cat.id);
+        if (!itens.length) return '';
+        return `<section class="cat-bloco"><h2 class="cat-titulo">${cat.titulo}</h2><p class="cat-sub">${cat.sub}</p><div class="grid">${
+          itens.map((p) => `<article class="prod-card">
+            <div class="prod-capa" data-acao="ver-prod" data-id="${p.id}">${p.image ? `<img src="${p.image}" alt="${p.name}">` : ''}</div>
+            <div style="font-weight:850;">${p.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${p.description || ''}</div>
+            <div style="font-weight:950;">${brl(p.price)}</div>
+            <div class="estoque-badge ${p.estoque > 0 ? '' : 'zero'}">${p.estoque > 0 ? `⚡ ${p.estoque} em estoque` : 'Esgotado'}</div>
+            <button type="button" class="btn-roxo" data-acao="ver-prod" data-id="${p.id}">${p.estoque > 0 ? '🛒 Comprar agora' : 'Esgotado'}</button>
+          </article>`).join('')
+        }</div></section>`;
+      }).join('') || '<div class="box-escuro" style="text-align:center;">Nenhum produto ainda. Entra com <strong>otaviolsuwie@gmail.com</strong> e abre <strong>⚙️ ADM</strong>.</div>';
+    }
+
+    function abrirProduto(id) {
+      const p = produtos.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('conteudoProduto').innerHTML = `
+        <h1 style="margin:0 0 8px;">${p.name}</h1>
+        <div class="estoque-badge ${p.estoque > 0 ? '' : 'zero'}" style="font-size:14px;margin-bottom:10px;">${p.estoque > 0 ? `⚡ ${p.estoque} disponíveis` : 'Esgotado'}</div>
+        <div style="font-size:1.5rem;font-weight:950;margin-bottom:10px;">${brl(p.price)}</div>
+        <p style="color:var(--muted);">${p.description || ''}</p>
+        ${p.estoque > 0 ? `<button type="button" class="btn-roxo" data-acao="comprar-direto" data-id="${p.id}" style="width:100%;padding:13px;">🛒 Comprar agora</button>` : ''}
+      `;
+      mostrarTela('telaProduto');
+    }
+
+    function renderCheckout() {
+      const lista = document.getElementById('chkItens');
+      lista.innerHTML = carrinho.length
+        ? carrinho.map((i) => `<div class="upsell-row"><div><strong>${i.name}</strong><div style="font-size:12px;">Qtd: ${i.qtd}</div></div><strong>${brl(i.price * i.qtd)}</strong></div>`).join('')
+        : '<div style="padding:12px 0;color:var(--muted);">Carrinho vazio.</div>';
+      const sub = carrinho.reduce((a, i) => a + i.price * i.qtd, 0);
+      document.getElementById('chkTotal').textContent = brl(Math.max(0, sub * (1 - desconto)));
+      atualizarTopo();
+    }
+
+    function renderAdm() {
+      document.getElementById('admLista').innerHTML = produtos.map((p) => `<div class="upsell-row"><div><strong>${p.name}</strong><div style="font-size:12px;color:#86efac;">${brl(p.price)} • ${p.estoque} em estoque</div></div><button type="button" class="btn-perigo" data-acao="del-prod" data-id="${p.id}">Eliminar</button></div>`).join('');
+    }
+
+    document.getElementById('campoBusca').addEventListener('input', (e) => renderVitrine(e.target.value));
+
+    document.getElementById('formAuth').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authErro');
+      errEl.textContent = '';
+      const nome = document.getElementById('authNome').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authSenha').value;
+      const password2 = document.getElementById('authSenha2').value;
+      if (modoAuth === 'cadastro') {
+        if (!nome) return (errEl.textContent = 'Indique o seu nome ou nick.');
+        if (password.length < 6) return (errEl.textContent = 'A senha deve ter pelo menos 6 caracteres.');
+        if (password !== password2) return (errEl.textContent = 'As senhas não coincidem.');
+      }
+      if (!db) {
+        errEl.textContent = 'Supabase não inicializado. Confere o config.js.';
+        return;
+      }
+      try {
+        const res = modoAuth === 'cadastro'
+          ? await db.auth.signUp({ email, password, options: { data: { nome } } })
+          : await db.auth.signInWithPassword({ email, password });
+        if (res.error) {
+          errEl.textContent = res.error.message;
+          return;
+        }
+        usuario = res.data?.session?.user || res.data?.user || null;
+        if (usuario) writeJson(KEY_SESSION, usuario);
+        atualizarTopo();
+        document.getElementById('modalConta').classList.add('oculto');
+        avisar(modoAuth === 'cadastro' ? 'Conta criada! Confirma o e-mail se necessário.' : 'Sessão iniciada no Supabase!');
+        await carregarProdutos();
+      } catch (err) {
+        errEl.textContent = err?.message || 'Erro ao autenticar no Supabase.';
+      }
+    });
+
+    document.addEventListener('click', async (e) => {
+      const el = e.target.closest('[data-acao]');
+      if (!el) return;
+      const acao = el.dataset.acao, id = el.dataset.id;
+      if (acao === 'inicio') return mostrarTela('telaLoja');
+      if (acao === 'buscar') { mostrarTela('telaLoja'); document.getElementById('barraBusca').classList.toggle('oculto'); return; }
+      if (acao === 'ver-prod') return abrirProduto(id);
+      if (acao === 'fechar-conta') return document.getElementById('modalConta').classList.add('oculto');
+      if (acao === 'modo-login') return setModoAuth('login');
+      if (acao === 'modo-cadastro') return setModoAuth('cadastro');
+      if (acao === 'conta') {
+        if (usuario) {
+          if (confirm(`Sair de ${usuario.email}?`)) {
+            if (db) await db.auth.signOut().catch(() => {});
+            localStorage.removeItem(KEY_SESSION);
+            usuario = null;
+            atualizarTopo();
+            avisar('Sessão encerrada.');
+          }
+          return;
+        }
+        setModoAuth('login'); return document.getElementById('modalConta').classList.remove('oculto');
+      }
+      if (acao === 'ir-checkout') { renderCheckout(); return mostrarTela('telaCheckout'); }
+      if (acao === 'adm') { if (!isAdm()) return avisar('Apenas ADM.'); renderAdm(); return mostrarTela('telaAdm'); }
+      if (acao === 'comprar-direto') {
+        const p = produtos.find((x) => x.id === id);
+        if (!p || p.estoque <= 0) return avisar('Sem stock.');
+        carrinho = [{ ...p, qtd: 1 }];
+        renderCheckout();
+        return mostrarTela('telaCheckout');
+      }
+      if (acao === 'aplicar-cupom') {
+        const c = document.getElementById('chkCupom').value.trim().toUpperCase();
+        desconto = (c === 'SUPER10' || c === 'RD700') ? 0.10 : 0;
+        cupomAtivo = desconto ? c : '';
+        renderCheckout();
+        return avisar(desconto ? 'Cupom aplicado!' : 'Cupom inválido.');
+      }
+      if (acao === 'finalizar-pedido') {
+        if (!carrinho.length) return avisar('Carrinho vazio.');
+        if (!db) return avisar('Ligação ao Supabase indisponível. Verifica o config.js.');
+        const { data: sessData } = await db.auth.getSession();
+        const sessUser = sessData?.session?.user;
+        if (!sessUser) {
+          setModoAuth('login');
+          document.getElementById('modalConta').classList.remove('oculto');
+          return avisar('Entra na tua conta do Supabase para gerar PIX.');
+        }
+
+        const linhasInserir = carrinho.map((it) => ({
+          user_id: sessUser.id,
+          email: sessUser.email,
+          produto_id: it.id,
+          produto_nome: it.name,
+          quantidade: it.qtd,
+          valor: Number((it.price * it.qtd * (1 - desconto)).toFixed(2)),
+          cupom: cupomAtivo || null,
+          status: 'aguardando_pagamento'
+        }));
+
+        const { error } = await db.from('sb_pedidos').insert(linhasInserir);
+        if (error) {
+          return avisar('Erro ao criar pedido no Supabase: ' + error.message);
+        }
+
+        carrinho = [];
+        desconto = 0;
+        cupomAtivo = '';
+        renderCheckout();
+        avisar('Pedido criado! A abrir PIX...');
+        window.location.href = './pedidos.html';
+        return;
+      }
+      if (acao === 'salvar-prod') {
+        if (!isAdm() || !db) return;
+        const linhas = document.getElementById('admLinhas').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        const novo = {
+          name: document.getElementById('admNome').value.trim(),
+          category: document.getElementById('admCategoria').value,
+          price: parseFloat(document.getElementById('admPreco').value),
+          image: document.getElementById('admImg').value.trim(),
+          description: document.getElementById('admDesc').value.trim(),
+          estoque: linhas.length
+        };
+        if (!novo.name || isNaN(novo.price) || novo.price <= 0) return avisar('Preencha nome e preço.');
+        const { error } = await db.from('sb_produtos').insert([novo]);
+        if (error) return avisar('Erro ao guardar: ' + error.message);
+        ['admNome', 'admPreco', 'admImg', 'admDesc', 'admLinhas'].forEach((k) => (document.getElementById(k).value = ''));
+        await carregarProdutos();
+        return avisar('Produto guardado no Supabase!');
+      }
+      if (acao === 'del-prod') {
+        if (!isAdm() || !db) return;
+        const { error } = await db.from('sb_produtos').delete().eq('id', id);
+        if (error) return avisar('Erro ao eliminar: ' + error.message);
+        await carregarProdutos();
+      }
+    });
+
+    (async () => {
+      usuario = readJson(KEY_SESSION, null);
+      atualizarTopo();
+      const cfg = getCfg();
+      try {
+        if (window.supabase && cfg) {
+          db = window.supabase.createClient(cfg.url, cfg.anonKey);
+          db.auth.onAuthStateChange((_ev, s) => {
+            usuario = s?.user || null;
+            if (usuario) writeJson(KEY_SESSION, usuario);
+            else localStorage.removeItem(KEY_SESSION);
+            modoOffline = !usuario;
+            atualizarTopo();
+            if (isAdm()) renderAdm();
+          });
+          const { data } = await db.auth.getSession();
+          usuario = data?.session?.user || null;
+          atualizarTopo();
+        }
+      } catch { modoOffline = true; }
+      await carregarProdutos();
+    })();
+  </script>
+</body>
+</html>
